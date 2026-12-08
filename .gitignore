@@ -1,0 +1,13 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Temporary render / benchmark outputs
+/out/
+/tmp/
+*.tmp
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/

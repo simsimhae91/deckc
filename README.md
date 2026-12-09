@@ -8,6 +8,37 @@ deckc is a single executable that turns a deck written in JSON into a `.pptx` yo
 - **Writes native objects.** Text boxes, shapes, lines, pictures, tables and charts are all objects PowerPoint can edit. Tables are `a:tbl`; charts are native charts with their data sheet embedded.
 - **Previews come from the same layout.** Line breaks, glyph positions, tables and charts are drawn from the same computation that writes the `.pptx`.
 
+## Demo
+
+```sh
+git clone https://github.com/simsimhae91/deckc && cd deckc
+demo/run.sh
+```
+
+With Rust installed, nothing else is needed: the Pretendard font the decks use is bundled in `demo/fonts`. The script builds deckc and then:
+
+1. lints, builds and previews the 7-slide showcase deck ([`tests/fixtures/showcase.json`](tests/fixtures/showcase.json)) into `demo/out/showcase.pptx` and `demo/out/png/slide-1.png` … `slide-7.png`. Open the `.pptx` in PowerPoint: every text box, table and chart can be edited.
+2. lints a deck that overflows on purpose ([`tests/fixtures/overflow-ko-en.json`](tests/fixtures/overflow-ko-en.json)), then shows that `build` refuses to write it (exit code 1, no file).
+
+Previews of the showcase deck, as `deckc preview` draws them:
+
+| | |
+|---|---|
+| ![Cover slide](docs/images/showcase-1.png) | ![Line chart slide](docs/images/showcase-3.png) |
+| ![Table slide](docs/images/showcase-5.png) | ![Product slide with picture](docs/images/showcase-6.png) |
+
+The overflowing deck, as `deckc lint` reports it:
+
+```text
+error[text-overflow-y] slide 1 ko-body: 3 lines need 57.00pt but the box is 40.00pt tall (17.00pt over)
+error[overlap] slide 1 card-a: overlaps "card-b" by 20.00x130.00pt
+error[out-of-bounds] slide 1 ko-photo: extends past the slide by 50.00pt (right 50.00pt)
+error[text-overflow-x] slide 2 en-word: word "Supercalifragilisticexpialidocious" is 232.53pt wide but the wrap width is 120.00pt (112.53pt over)
+error[chart-label-overflow] slide 2 en-chart-names: category-label "Infrastructure services" needs 100.60pt but has 52.20pt
+…
+12 error(s), 3 warning(s)
+```
+
 ## Build
 
 You need a recent stable Rust (2024 edition; developed with 1.99). deckc is developed and tested on macOS (Apple silicon).
@@ -129,4 +160,4 @@ Comments in the source and tests that cite sections such as `spec/tests.md 6` or
 
 ## License
 
-Licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. The schema files in `tests/ecma376/` keep their own copyright ([notice](tests/ecma376/README.md)).
+[MIT](LICENSE). Not covered by it: the Pretendard fonts in `demo/fonts` (SIL Open Font License 1.1, [OFL.txt](demo/fonts/OFL.txt)) and the schema files in `tests/ecma376/` ([notice](tests/ecma376/README.md)).

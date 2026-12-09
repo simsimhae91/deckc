@@ -28,3 +28,6 @@
 
 # Office lock files (PowerPoint writes ~$name.pptx next to an open deck)
 ~$*
+
+# demo output (demo/run.sh)
+/demo/out/

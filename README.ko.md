@@ -8,6 +8,37 @@ JSON 으로 쓴 덱을 PowerPoint 에서 바로 고칠 수 있는 `.pptx` 와 �
 - **네이티브 개체로 쓴다.** 글상자·도형·선·그림·표·차트가 모두 PowerPoint 에서 고칠 수 있는 개체다. 표는 `a:tbl`, 차트는 데이터 시트가 든 네이티브 차트다.
 - **프리뷰는 같은 배치에서 나온다.** 줄바꿈·글자 위치·표·차트를 `.pptx` 와 같은 계산으로 그린다.
 
+## 데모
+
+```sh
+git clone https://github.com/simsimhae91/deckc && cd deckc
+demo/run.sh
+```
+
+Rust 만 있으면 된다. 덱이 쓰는 Pretendard 글꼴은 `demo/fonts` 에 들어 있다. 스크립트는 deckc 를 만든 뒤 다음을 한다.
+
+1. 7장짜리 쇼케이스 덱([`tests/fixtures/showcase.json`](tests/fixtures/showcase.json))을 린트하고, `demo/out/showcase.pptx` 와 `demo/out/png/slide-1.png` … `slide-7.png` 로 만든다. `.pptx` 를 PowerPoint 에서 열면 글상자·표·차트를 모두 고칠 수 있다.
+2. 일부러 넘치게 만든 덱([`tests/fixtures/overflow-ko-en.json`](tests/fixtures/overflow-ko-en.json))을 린트하고, `build` 가 이 덱을 쓰지 않는 것(종료 코드 1, 파일 없음)을 보여 준다.
+
+`deckc preview` 가 그린 쇼케이스 덱:
+
+| | |
+|---|---|
+| ![표지](docs/images/showcase-1.png) | ![꺾은선 차트](docs/images/showcase-3.png) |
+| ![표](docs/images/showcase-5.png) | ![그림이 든 제품 소개](docs/images/showcase-6.png) |
+
+넘치는 덱을 `deckc lint` 가 알리는 모양:
+
+```text
+error[text-overflow-y] slide 1 ko-body: 3 lines need 57.00pt but the box is 40.00pt tall (17.00pt over)
+error[overlap] slide 1 card-a: overlaps "card-b" by 20.00x130.00pt
+error[out-of-bounds] slide 1 ko-photo: extends past the slide by 50.00pt (right 50.00pt)
+error[text-overflow-x] slide 2 en-word: word "Supercalifragilisticexpialidocious" is 232.53pt wide but the wrap width is 120.00pt (112.53pt over)
+error[chart-label-overflow] slide 2 en-chart-names: category-label "Infrastructure services" needs 100.60pt but has 52.20pt
+…
+12 error(s), 3 warning(s)
+```
+
 ## 만들기
 
 최신 안정판 Rust(2024 에디션, 개발 때 1.99)가 필요하다. macOS(Apple silicon)에서 개발하고 시험했다.
@@ -129,4 +160,4 @@ tools/bench.sh              # LibreOffice + Poppler 경로와 시간 비교 → 
 
 ## 라이선스
 
-[MIT](LICENSE-MIT) 또는 [Apache-2.0](LICENSE-APACHE) 중 골라 쓴다. `tests/ecma376/` 의 스키마 파일은 각자의 저작권을 따른다([안내](tests/ecma376/README.md)).
+[MIT](LICENSE). 다음은 이 라이선스가 아니다: `demo/fonts` 의 Pretendard 글꼴(SIL Open Font License 1.1, [OFL.txt](demo/fonts/OFL.txt)), `tests/ecma376/` 의 스키마 파일([안내](tests/ecma376/README.md)).

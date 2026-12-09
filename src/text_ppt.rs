@@ -2,7 +2,7 @@
 //! deck (`tests/fixtures/spike-lines.json`) and the 11 boxes of `probe.pptx` slide 3
 //! (`tests/fixtures/probe-text.json`), compared under the conditions of spec/tests.md 6. The fixtures hold
 //! the box inputs, PowerPoint's measured lines, words and ink, and the Unicode category / NFKC form of each
-//! input character (made by `tools/make-text-fixtures.py`).
+//! input character (measured from PowerPoint for Mac PDF exports during development).
 
 use crate::fonts::Fonts;
 use crate::ir::Hex;

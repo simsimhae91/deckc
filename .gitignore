@@ -21,5 +21,10 @@
 /tools/out/lo-profile/
 /tools/compare/target/
 
+# sz process records (kept on the machine that ran the work, not published)
+/.sz/
+/FIRST-PROMPT.md
+/lifecycle.md
+
 # Office lock files (PowerPoint writes ~$name.pptx next to an open deck)
 ~$*

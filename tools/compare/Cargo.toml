@@ -3,7 +3,8 @@ name = "deckc-compare"
 version = "0.0.0"
 edition = "2024"
 publish = false
-description = "Measures deckc previews against PowerPoint exports (spec/tests.md 6). Not part of the deckc binary."
+license = "MIT OR Apache-2.0"
+description = "Measures deckc previews against PowerPoint exports. Not part of the deckc binary."
 
 # The deckc model (input checks, layout, text, charts) is compiled in from ../../src with #[path]
 # so the predictions are the ones deckc itself makes; these are deckc's own dependencies.

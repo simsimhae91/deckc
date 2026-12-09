@@ -1,42 +1,47 @@
 # deckc
 
-JSON 으로 쓴 덱을 PowerPoint 에서 바로 고칠 수 있는 `.pptx` 와 슬라이드별 PNG 프리뷰로 만드는 단일 실행 파일이다. 브라우저·LibreOffice·Node·Python 없이 돈다(`otool -L` 로 보면 macOS 시스템 라이브러리만 쓴다).
+**English** · [한국어](README.ko.md)
 
-- **넘침을 미리 잡는다.** 글자가 상자를 넘치거나, 요소가 겹치거나, 슬라이드·부모 밖으로 나가면 요소 id 와 정확한 pt 좌표로 알려 준다. 오류가 있으면 `.pptx` 를 쓰지 않는다.
-- **네이티브 개체로 쓴다.** 글상자·도형·선·그림·표·차트가 모두 PowerPoint 에서 고칠 수 있는 개체다. 표는 `a:tbl`, 차트는 데이터 시트가 든 네이티브 차트다.
-- **프리뷰는 같은 배치에서 나온다.** 줄바꿈·글자 위치·표·차트를 `.pptx` 와 같은 계산으로 그린다.
+deckc is a single executable that turns a deck written in JSON into a `.pptx` you can edit directly in PowerPoint, plus a PNG preview of each slide. It needs no browser, LibreOffice, Node or Python (`otool -L` shows only macOS system libraries).
 
-## 만들기
+- **Catches overflow before it ships.** Text that overflows its box, elements that overlap, and elements that leave the slide or their parent are reported with the element id and exact coordinates in points. If there is an error, no `.pptx` is written.
+- **Writes native objects.** Text boxes, shapes, lines, pictures, tables and charts are all objects PowerPoint can edit. Tables are `a:tbl`; charts are native charts with their data sheet embedded.
+- **Previews come from the same layout.** Line breaks, glyph positions, tables and charts are drawn from the same computation that writes the `.pptx`.
+
+## Build
+
+You need a recent stable Rust (2024 edition; developed with 1.99). deckc is developed and tested on macOS (Apple silicon).
 
 ```sh
 cargo build --release      # target/release/deckc
+cargo install --git https://github.com/simsimhae91/deckc deckc   # or install directly
 ```
 
-## 쓰기
+## Usage
 
 ```sh
-deckc lint deck.json               # 진단을 사람이 읽는 줄로
-deckc lint --json deck.json        # 진단을 JSON 으로 (형식: schema/lint-report.schema.json)
+deckc lint deck.json               # diagnostics as human-readable lines
+deckc lint --json deck.json        # diagnostics as JSON (format: schema/lint-report.schema.json)
 deckc build deck.json --out deck.pptx
 deckc preview deck.json --out-dir png    # png/slide-1.png, slide-2.png, … (1920×1080, 144 dpi)
-deckc schema                       # 입력 JSON Schema
+deckc schema                       # the input JSON Schema
 ```
 
-글꼴·그림 경로는 덱 파일이 있는 폴더 기준이다. 덱 파일 자리에 `-` 를 주면 stdin 에서 읽고, 이때 경로는 현재 작업 폴더 기준이다.
+Font and image paths are relative to the folder that holds the deck file. Pass `-` instead of a deck file to read from stdin; paths are then relative to the current working directory.
 
-### 종료 코드
+### Exit codes
 
-| 코드 | 뜻 |
+| Code | Meaning |
 |---|---|
-| 0 | 성공(`lint`/`build` 는 오류 0개, 경고는 있어도 됨) |
-| 1 | 린트 오류가 있다. `build` 는 파일을 쓰지 않았다 |
-| 2 | 명령줄 사용 오류 |
-| 3 | 입력 오류(JSON 문법, 스키마, 글꼴·그림 파일을 읽지 못함 등) |
-| 4 | 출력 파일·폴더·stdout 에 쓰지 못했다 |
+| 0 | Success (`lint`/`build` found no errors; warnings are allowed) |
+| 1 | Lint errors. `build` did not write the file |
+| 2 | Command-line usage error |
+| 3 | Input error (JSON syntax, schema, unreadable font or image file, …) |
+| 4 | Could not write the output file, folder or stdout |
 
-## 덱 JSON
+## Deck JSON
 
-글꼴은 파일로 함께 준다. 배치와 프리뷰는 이 파일로 재고, `.pptx` 에는 글꼴 이름(`family`)이 들어간다. 그래서 PowerPoint 를 여는 기계에도 같은 글꼴이 설치되어 있어야 프리뷰와 같게 보인다.
+Fonts are supplied as files. Layout and previews are measured with these files, and the `.pptx` carries the font name (`family`). The machine that opens the deck in PowerPoint needs the same font installed to match the preview.
 
 ```json
 {
@@ -68,24 +73,24 @@ deckc schema                       # 입력 JSON Schema
 }
 ```
 
-- 요소: `box`(채우기·테두리·모서리, 자식 배치), `text`(문단·run 별 굵기와 색), `line`, `image`(PNG·JPEG, `fit`), `table`, `chart`(`bar`·`line`, 범례 위치).
-- 배치: 슬라이드와 `box` 는 flex(`direction`, `wrap`, `gap`, `justify`, `align`, `grow`, `shrink`, `basis`) 또는 grid(`columns`, `rows`, `column`, `row`)로 자식을 놓는다. `position: "absolute"` 와 `inset` 으로 직접 놓을 수도 있다. 단위는 pt, 기본 슬라이드는 960×540pt.
-- 모든 속성과 기본값은 `deckc schema` 가 내는 스키마(`schema/deck.schema.json` 과 같다)에 있다. 예제 덱: `tests/fixtures/showcase.json`(7장), 일부러 넘치게 만든 덱: `tests/fixtures/overflow-ko-en.json`.
+- Elements: `box` (fill, border, corner radius, lays out its children), `text` (paragraphs, per-run weight and colour), `line`, `image` (PNG and JPEG, `fit`), `table`, `chart` (`bar` and `line`, legend position).
+- Layout: slides and `box` place their children with flex (`direction`, `wrap`, `gap`, `justify`, `align`, `grow`, `shrink`, `basis`) or grid (`columns`, `rows`, `column`, `row`). `position: "absolute"` with `inset` places an element directly. Units are points; the default slide is 960×540 pt.
+- Every property and default is in the schema `deckc schema` prints (the same bytes as `schema/deck.schema.json`). Example deck: `tests/fixtures/showcase.json` (7 slides). A deck that overflows on purpose: `tests/fixtures/overflow-ko-en.json`.
 
-## 린트 규칙
+## Lint rules
 
-| 규칙 | 심각도 | 잡는 것 |
+| Rule | Severity | Catches |
 |---|---|---|
-| `glyph-missing` | error | 글꼴에 없는 글자 |
-| `text-overflow-y` | error | 줄 수 × 줄 높이가 상자 높이를 넘음 |
-| `text-overflow-x` | error | 줄 안에 들어가지 않는 단어·글리프 |
-| `table-overflow-y` | error | 행 높이 합이 표 상자를 넘음 |
-| `chart-plot-too-small`, `chart-value-range`, `chart-label-overflow`, `chart-legend-overflow` | error | 그림 영역이 너무 작음, 축 범위 밖 값, 축·범례 글자가 자리를 넘음 |
-| `out-of-bounds` | error | 슬라이드 밖으로 나감 |
-| `outside-parent` | error | 그리는 부모 상자 밖으로 나감 |
-| `overlap` | error | 그리는 요소끼리 겹침(`allowOverlap: true` 면 뺀다) |
-| `text-ink-outside` | warning | 글자 잉크가 상자 밖으로 조금 나감(줄 높이가 좁을 때) |
-| `text-tight-line` | warning | 줄 폭이 남는 폭 0.5pt 미만으로 꽉 참 |
+| `glyph-missing` | error | A character the font does not have |
+| `text-overflow-y` | error | Lines × line height exceed the box height |
+| `text-overflow-x` | error | A word or glyph that does not fit on a line |
+| `table-overflow-y` | error | Row heights add up to more than the table box |
+| `chart-plot-too-small`, `chart-value-range`, `chart-label-overflow`, `chart-legend-overflow` | error | Plot area too small, a value outside the axis range, axis or legend text that does not fit |
+| `out-of-bounds` | error | Extends past the slide |
+| `outside-parent` | error | Extends past the parent box that draws it |
+| `overlap` | error | Drawn elements overlap (skipped with `allowOverlap: true`) |
+| `text-ink-outside` | warning | Glyph ink slightly outside the box (when the line height is tight) |
+| `text-tight-line` | warning | A line fills its width with less than 0.5 pt to spare |
 
 ```text
 error[text-overflow-y] slide 1 ko-body: 3 lines need 57.00pt but the box is 40.00pt tall (17.00pt over)
@@ -93,24 +98,35 @@ error[overlap] slide 1 card-a: overlaps "card-b" by 20.00x130.00pt
 error[out-of-bounds] slide 1 ko-photo: extends past the slide by 50.00pt (right 50.00pt)
 ```
 
-`--json` 의 각 진단에는 슬라이드, 요소 id, 덱 JSON 안 위치(JSON Pointer), 요소 틀, 규칙별 숫자(`details`)가 들어 있다.
+Each `--json` diagnostic carries the slide, the element id, its location in the deck JSON (a JSON Pointer), the element frame and rule-specific numbers (`details`).
 
-## 검사와 도구
+## Tests and tools
+
+The tests need the font files `Pretendard-Regular.otf` and `Pretendard-Bold.otf` ([Pretendard](https://github.com/orioncactus/pretendard)) and `NotoSansKR-Regular.ttf` and `NotoSansKR-Bold.ttf` ([Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR)) in `~/Library/Fonts`. Fonts are not part of this repository. `tools/ppt-check.sh` also needs Microsoft PowerPoint. `tools/bench.sh` also needs LibreOffice, Poppler and fontconfig (`brew install fontconfig poppler`).
 
 ```sh
-cargo test                  # 단위·통합 시험 (tests/cli.rs 는 sandbox-exec 로 네트워크·다른 프로그램 실행이 없음을 확인)
-tools/ppt-check.sh          # Microsoft PowerPoint 로 .pptx 를 PDF 로 내보내 프리뷰와 잰다 → tools/out/compare.md
-tools/bench.sh              # LibreOffice + Poppler 경로와 시간 비교 → bench/RESULTS.md
+cargo test                  # unit and integration tests (tests/cli.rs uses sandbox-exec to show no network use and no other programs run)
+tools/ppt-check.sh          # export the .pptx to PDF with Microsoft PowerPoint and measure it against the preview → tools/out/compare.md
+tools/bench.sh              # time against a LibreOffice + Poppler pipeline → bench/RESULTS.md
 ```
 
-- `tools/ppt-check.sh` 는 PowerPoint.app 을 AppleScript 로 움직이므로 터미널에서 직접 돌린다. 쇼케이스 덱과 `tests/fixtures/ppt-text.json`(글자·표·차트 경우들)을 만들어 줄바꿈, 글자 잉크, 표 선, 그림, 차트 막대·글자, 슬라이드 전체 화소, 색을 잰다. 재는 프로그램은 `tools/compare`(deckc 의 배치 코드를 그대로 가져다 쓰는 별도 프로그램)다.
-- 시험 그림은 `tools/make-assets.py`, 벤치마크 덱은 `tools/make-bench.py` 가 만든다.
+- `tools/ppt-check.sh` drives PowerPoint.app with AppleScript, so run it from a terminal yourself. It builds the showcase deck and `tests/fixtures/ppt-text.json` (text, table and chart cases), then measures line breaks, glyph ink, table rules, pictures, chart bars and labels, whole-slide pixels and colours. The measuring program is `tools/compare`, a separate program that compiles in deckc's own layout code. `tools/compare-selftest.sh` checks that it catches planted differences.
+- `tools/make-assets.py` makes the test pictures, and `tools/make-bench.py` makes the benchmark deck.
+- Benchmark (30 slides, Apple M4, see [bench/RESULTS.md](bench/RESULTS.md) for the conditions): writing the `.pptx` and 30 PNGs takes deckc about 1 s; LibreOffice + Poppler take about 30 s for the same deck drawn with the same font.
 
-## 알려진 한계
+## Known limitations
 
-- 글꼴은 TrueType/OpenType 파일로 주어야 한다. 시스템 글꼴을 이름으로 찾지 않는다. `weight` 는 400(보통)과 700(굵게)만 있고, 두 자리 모두 기울지 않은 글꼴이어야 한다(기울임 글꼴 파일은 `font-weight-mismatch` 입력 오류).
-- 글꼴·그림 파일은 적힌 경로 그대로 연다(운영체제가 심볼릭 링크를 따라간다). 오류 메시지와 그림 중복 판정에는 `.`·`..` 를 글자 그대로 정리한 경로를 쓴다. 그래서 `링크/../a.png` 와 `a.png` 가 서로 다른 파일을 가리켜도 정리 결과가 같으면 같은 그림으로 보고, 덱에서 먼저 나온 쪽의 파일을 프리뷰와 `.pptx` 에 함께 쓴다. 읽을 수 있는지는 요소마다 그 요소에 적힌 경로로 따로 본다(`image-unreadable`).
-- `position: "absolute"` 인 요소는 grid 안에 있어도 `column`·`row` 를 쓰지 않고, 부모 상자(padding 포함) 기준으로 `inset`·퍼센트 크기를 잡는다.
-- 차트는 막대(세로)와 꺾은선만 있다.
-- 차트에 내장한 엑셀 시트의 글 칸(`<t>`)에는 앞뒤 공백을 지키려고 `xml:space="preserve"` 를 쓴다(명세 chart.md 8.3, Excel 이 쓰는 방식). ECMA-376 Transitional XSD(sml.xsd)는 이 속성을 적어 두지 않아서, XSD 검사에서는 칸마다 이 오류 하나가 나온다. `tests/pptx.rs` 는 시트를 그대로 검사하고 이 오류 말고 다른 오류가 없는지 본다.
-- 글은 왼쪽에서 오른쪽으로 쓰는 가로쓰기만 다룬다. 오른쪽에서 왼쪽으로 쓰는 문자(아랍 문자 등)는 입력 오류다.
+- Fonts must be supplied as TrueType/OpenType files; system fonts are not looked up by name. `weight` is 400 (regular) or 700 (bold) only, and both must be upright fonts (an italic font file is the input error `font-weight-mismatch`).
+- Font and image files are opened by the path as written (the OS follows symbolic links). Error messages and duplicate-image detection use the path with `.` and `..` resolved lexically. So if `link/../a.png` and `a.png` point to different files but normalise to the same path, they count as one picture, and the file that appears first in the deck is used in both the preview and the `.pptx`. Whether a file can be read is checked per element, with the path written on that element (`image-unreadable`).
+- An element with `position: "absolute"` ignores `column` and `row` even inside a grid; its `inset` and percentage sizes are relative to the parent box (including padding).
+- Charts are vertical bars and lines only.
+- Text cells (`<t>`) of the Excel sheet embedded in a chart carry `xml:space="preserve"` to keep leading and trailing spaces (what Excel itself writes). The ECMA-376 Transitional XSD (sml.xsd) does not declare that attribute, so XSD validation reports exactly this one error per cell. `tests/pptx.rs` validates the sheet as written and checks that there is no other error.
+- Only left-to-right horizontal text is handled. Right-to-left scripts (Arabic and others) are an input error.
+
+## Development notes
+
+Comments in the source and tests that cite sections such as `spec/tests.md 6` or `chart.md 8.3` refer to the design spec used during development. The spec documents are not part of this repository.
+
+## License
+
+Licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. The schema files in `tests/ecma376/` keep their own copyright ([notice](tests/ecma376/README.md)).

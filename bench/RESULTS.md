@@ -24,8 +24,8 @@
 |---|---|---|---|---|---|
 | deckc 1. 배치·린트·.pptx 쓰기 | 0.161 | 0.115 | 0.347 | 0.973 | `target/release/deckc build bench/work/bench.json --out bench/out/deckc/bench.pptx` |
 | deckc 2. PNG 30장 | 0.827 | 0.724 | 2.518 | 2.758 | `target/release/deckc preview bench/work/bench.json --out-dir bench/out/deckc/png` |
-| LibreOffice 1. .pptx 읽고 배치해 다시 쓰기 | 3.004 | 1.783 | 6.819 | 11.134 | `soffice --headless -env:UserInstallation=file:///Volumes/DEV-SSD/tmp.noindex/deckc-bench-lo.J7xKkH --convert-to pptx --outdir bench/out/lo bench/in/bench.pptx` |
-| LibreOffice 2a. .pptx → PDF | 6.806 | 1.728 | 9.199 | 6.668 | `soffice --headless -env:UserInstallation=file:///Volumes/DEV-SSD/tmp.noindex/deckc-bench-lo.J7xKkH --convert-to pdf --outdir bench/out/lo bench/out/lo/bench.pptx` |
+| LibreOffice 1. .pptx 읽고 배치해 다시 쓰기 | 3.004 | 1.783 | 6.819 | 11.134 | `soffice --headless -env:UserInstallation=file://{임시 프로필} --convert-to pptx --outdir bench/out/lo bench/in/bench.pptx` |
+| LibreOffice 2a. .pptx → PDF | 6.806 | 1.728 | 9.199 | 6.668 | `soffice --headless -env:UserInstallation=file://{임시 프로필} --convert-to pdf --outdir bench/out/lo bench/out/lo/bench.pptx` |
 | Poppler 2b. PDF → PNG 30장 | 20.744 | 6.324 | 22.060 | 20.363 | `pdftoppm -r 144 -png bench/out/lo/bench.pdf bench/out/lo/png/p` |
 
 | 경로 합계(단계 중앙값의 합) | 초 |

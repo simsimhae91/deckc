@@ -174,19 +174,13 @@ fn deckc_schema_output_is_the_check() {
     }
 }
 
-/// `deckc schema`, `schema/deck.schema.json` and the spec's file are the same bytes; so are
-/// the two lint-report schemas.
+/// `deckc schema` writes `schema/deck.schema.json` byte for byte.
 #[test]
 fn schema_files_are_the_same_bytes() {
     let w = Work::new();
     let out = w.run(&["schema"]);
     let repo = std::fs::read(root().join("schema/deck.schema.json")).unwrap();
-    let spec = std::fs::read(root().join(".sz/spec/deck.schema.json")).expect("spec deck.schema.json");
     assert_eq!(out.stdout, repo);
-    assert_eq!(repo, spec);
-    let a = std::fs::read(root().join("schema/lint-report.schema.json")).unwrap();
-    let b = std::fs::read(root().join(".sz/spec/lint-report.schema.json")).expect("spec lint-report.schema.json");
-    assert_eq!(a, b);
 }
 
 /// Code-shape test (spec/tests.md 5): one `include_bytes!` of the schema (the constant

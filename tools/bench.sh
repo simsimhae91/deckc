@@ -60,6 +60,7 @@ FC=/opt/homebrew/etc/fonts/fonts.conf
 [[ -f $FC ]] || fail "missing $FC (brew install fontconfig)"
 export FONTCONFIG_FILE=$FC
 LO_ENV="-env:UserInstallation=file://$PROFILE"
+LO_ENV_SHOWN="-env:UserInstallation=file://{임시 프로필}"   # the report does not name this machine's folders
 
 deckc_build()   { rm -rf "$B/out/deckc"; mkdir -p "$B/out/deckc"; timed "$1" "$DECKC" build "$DECK" --out "$B/out/deckc/bench.pptx"; check "$START" "$B/out/deckc/bench.pptx"; }
 deckc_preview() { rm -rf "$B/out/deckc/png"; timed "$1" "$DECKC" preview "$DECK" --out-dir "$B/out/deckc/png"; check "$START" $(pngs "$B/out/deckc/png" slide-); }
@@ -125,8 +126,8 @@ LO_FONTS=$(pdffonts "$B/out/lo/bench.pdf" | awk 'NR>2 {sub(/^[A-Z]+\+/, "", $1);
   echo "|---|---|---|---|---|---|"
   row "deckc 1. 배치·린트·.pptx 쓰기" build "$DECKC build $DECK --out $B/out/deckc/bench.pptx"
   row "deckc 2. PNG 30장" preview "$DECKC preview $DECK --out-dir $B/out/deckc/png"
-  row "LibreOffice 1. .pptx 읽고 배치해 다시 쓰기" pptx "soffice --headless $LO_ENV --convert-to pptx --outdir $B/out/lo $B/in/bench.pptx"
-  row "LibreOffice 2a. .pptx → PDF" pdf "soffice --headless $LO_ENV --convert-to pdf --outdir $B/out/lo $B/out/lo/bench.pptx"
+  row "LibreOffice 1. .pptx 읽고 배치해 다시 쓰기" pptx "soffice --headless $LO_ENV_SHOWN --convert-to pptx --outdir $B/out/lo $B/in/bench.pptx"
+  row "LibreOffice 2a. .pptx → PDF" pdf "soffice --headless $LO_ENV_SHOWN --convert-to pdf --outdir $B/out/lo $B/out/lo/bench.pptx"
   row "Poppler 2b. PDF → PNG 30장" png "pdftoppm -r 144 -png $B/out/lo/bench.pdf $B/out/lo/png/p"
   echo
   printf '| 경로 합계(단계 중앙값의 합) | 초 |\n|---|---|\n| deckc (1 + 2) | %.3f |\n| LibreOffice + Poppler (1 + 2a + 2b) | %.3f |\n| 비율 | LibreOffice 경로가 deckc 의 %.1f배 |\n' $DECKC_TOTAL $LO_TOTAL $(( LO_TOTAL / DECKC_TOTAL ))

@@ -1,0 +1,26 @@
+{
+  "deck": "chart-axis.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s1/0",
+      "frame": null,
+      "kind": "input",
+      "message": "major-not-dividing",
+      "path": "/slides/0/children/0/valueAxis",
+      "rule": "chart-axis",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

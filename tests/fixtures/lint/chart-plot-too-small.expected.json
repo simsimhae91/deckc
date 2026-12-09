@@ -1,0 +1,33 @@
+{
+  "deck": "chart-plot-too-small.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "plot": {
+          "h": 4.48,
+          "w": 6.59,
+          "x": 69.41,
+          "y": 50.52
+        }
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 40.0,
+        "w": 40.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "plot area is 6.59x4.48pt",
+      "path": "/slides/0/children/0",
+      "rule": "chart-plot-too-small",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

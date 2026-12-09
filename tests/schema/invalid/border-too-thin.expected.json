@@ -1,0 +1,9 @@
+{
+  "keyword": "anyOf",
+  "location": {
+    "column": 16,
+    "line": 55
+  },
+  "path": "/slides/0/children/0/border/width",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/4/then/$ref/properties/border/properties/width/anyOf"
+}

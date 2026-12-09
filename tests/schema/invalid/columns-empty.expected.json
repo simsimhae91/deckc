@@ -1,0 +1,9 @@
+{
+  "keyword": "minItems",
+  "location": {
+    "column": 17,
+    "line": 35
+  },
+  "path": "/slides/0/children/0/columns",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/4/then/$ref/properties/columns/minItems"
+}

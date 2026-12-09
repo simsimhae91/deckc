@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  },
+  {
+   "family": "Pretendard",
+   "weight": 700,
+   "file": "fonts/Pretendard-Bold.otf"
+  }
+ ],
+ "textStyles": {
+  "body": {
+   "font": "Pretendard",
+   "size": 16
+  },
+  "title": {
+   "font": "Pretendard",
+   "size": 32,
+   "weight": 700
+  }
+ },
+ "slides": [
+  {
+   "padding": 40,
+   "gap": 16,
+   "children": [
+    {
+     "type": "chart",
+     "chartType": "bar",
+     "font": "Pretendard",
+     "width": 360,
+     "height": 260,
+     "categories": [
+      "1분기",
+      "2분기",
+      "3분기"
+     ],
+     "series": [
+      {
+       "name": "서울",
+       "values": [
+        10,
+        20,
+        30
+       ]
+      },
+      {
+       "name": "부산",
+       "values": [
+        11,
+        21,
+        31
+       ]
+      },
+      {
+       "name": "대구",
+       "values": [
+        12,
+        22,
+        32
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

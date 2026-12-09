@@ -1,0 +1,26 @@
+{
+  "deck": "font-unreadable.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": "{dir}/fonts/Pretendard-Black.otf",
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": null,
+      "frame": null,
+      "kind": "input",
+      "message": "cannot load font file {dir}/fonts/Pretendard-Black.otf: cannot read file: No such file or directory (os error 2)",
+      "path": "/fonts/1/file",
+      "rule": "font-unreadable",
+      "severity": "error",
+      "slide": null
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

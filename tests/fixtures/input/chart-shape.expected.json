@@ -1,0 +1,26 @@
+{
+  "deck": "chart-shape.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s1/0",
+      "frame": null,
+      "kind": "input",
+      "message": "series \"매출\" has 2 values but there are 3 categories",
+      "path": "/slides/0/children/0/series/0/values",
+      "rule": "chart-shape",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

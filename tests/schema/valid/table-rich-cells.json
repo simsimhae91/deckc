@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  },
+  {
+   "family": "Pretendard",
+   "weight": 700,
+   "file": "fonts/Pretendard-Bold.otf"
+  }
+ ],
+ "textStyles": {
+  "body": {
+   "font": "Pretendard",
+   "size": 16
+  },
+  "title": {
+   "font": "Pretendard",
+   "size": 32,
+   "weight": 700,
+   "lineHeight": 40
+  }
+ },
+ "slides": [
+  {
+   "padding": 40,
+   "gap": 12,
+   "children": [
+    {
+     "type": "table",
+     "textStyle": "body",
+     "columns": [
+      2,
+      1
+     ],
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        "부문",
+        {
+         "text": "매출",
+         "align": "right"
+        }
+       ]
+      },
+      {
+       "fill": "#F9FAFB",
+       "minHeight": 30,
+       "cells": [
+        {
+         "runs": [
+          {
+           "text": "클라우드",
+           "weight": 700
+          }
+         ]
+        },
+        {
+         "text": "52억",
+         "fill": "#ECFDF5",
+         "color": "#047857"
+        }
+       ]
+      }
+     ],
+     "cellPadding": 6,
+     "border": {
+      "width": 0.75,
+      "color": "#E5E7EB"
+     },
+     "headerFill": "#F3F4F6"
+    }
+   ]
+  }
+ ]
+}

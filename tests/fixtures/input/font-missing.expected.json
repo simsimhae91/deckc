@@ -1,0 +1,26 @@
+{
+  "deck": "font-missing.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s1/0",
+      "frame": null,
+      "kind": "input",
+      "message": "font \"Pretendard\" weight 700 is not declared",
+      "path": "/slides/0/children/0/runs/1",
+      "rule": "font-missing",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

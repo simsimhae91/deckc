@@ -1,0 +1,9 @@
+{
+  "keyword": "oneOf",
+  "location": {
+    "column": 9,
+    "line": 43
+  },
+  "path": "/slides/0/children/0/rows/0/cells/0",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/4/then/$ref/properties/rows/items/properties/cells/items/$ref/oneOf"
+}

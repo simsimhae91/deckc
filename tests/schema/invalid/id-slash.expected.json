@@ -1,0 +1,9 @@
+{
+  "keyword": "pattern",
+  "location": {
+    "column": 12,
+    "line": 36
+  },
+  "path": "/slides/0/children/0/id",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/1/then/$ref/allOf/0/$ref/properties/id/$ref/pattern"
+}

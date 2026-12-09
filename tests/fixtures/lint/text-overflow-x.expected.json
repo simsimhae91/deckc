@@ -1,0 +1,34 @@
+{
+  "deck": "text-overflow-x.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "line": 1,
+        "lineWidth": 114.8,
+        "overflow": 20.0,
+        "text": "Internationalizat",
+        "word": "Internationalization",
+        "wordWidth": 136.27,
+        "wrapWidth": 116.27
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 60.0,
+        "w": 116.27,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "word \"Internationalization\" is 136.27pt wide but the wrap width is 116.27pt (20.00pt over)",
+      "path": "/slides/0/children/0",
+      "rule": "text-overflow-x",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

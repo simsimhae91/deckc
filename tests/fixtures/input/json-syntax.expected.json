@@ -1,0 +1,29 @@
+{
+  "deck": "json-syntax.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": {
+          "column": 17,
+          "line": 4
+        },
+        "schemaPath": null
+      },
+      "element": null,
+      "frame": null,
+      "kind": "input",
+      "message": "expected value at line 4 column 17",
+      "path": null,
+      "rule": "json-syntax",
+      "severity": "error",
+      "slide": null
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

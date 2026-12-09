@@ -1,0 +1,26 @@
+{
+  "deck": "duplicate-id.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "summary",
+      "frame": null,
+      "kind": "input",
+      "message": "id \"summary\" is used more than once",
+      "path": "/slides/0/children/1/id",
+      "rule": "duplicate-id",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

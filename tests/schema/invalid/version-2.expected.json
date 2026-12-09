@@ -1,0 +1,9 @@
+{
+  "keyword": "const",
+  "location": {
+    "column": 13,
+    "line": 2
+  },
+  "path": "/version",
+  "schemaPath": "/properties/version/const"
+}

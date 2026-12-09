@@ -1,0 +1,9 @@
+{
+  "keyword": "multipleOf",
+  "location": {
+    "column": 14,
+    "line": 36
+  },
+  "path": "/slides/0/children/0/size",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/1/then/$ref/allOf/1/$ref/properties/size/multipleOf"
+}

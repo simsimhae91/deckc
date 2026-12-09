@@ -1,0 +1,29 @@
+{
+  "deck": "schema.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": "unevaluatedProperties",
+        "location": {
+          "column": 5,
+          "line": 26
+        },
+        "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/1/then/$ref/unevaluatedProperties"
+      },
+      "element": "s1/0",
+      "frame": null,
+      "kind": "input",
+      "message": "Unevaluated properties are not allowed ('colour' was unexpected)",
+      "path": "/slides/0/children/0",
+      "rule": "schema",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

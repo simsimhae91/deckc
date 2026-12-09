@@ -1,0 +1,26 @@
+{
+  "deck": "font-duplicate.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": null,
+      "frame": null,
+      "kind": "input",
+      "message": "font \"Pretendard\" weight 400 is declared more than once",
+      "path": "/fonts/2",
+      "rule": "font-duplicate",
+      "severity": "error",
+      "slide": null
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

@@ -1,0 +1,32 @@
+{
+  "deck": "text-tight-line.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "line": 1,
+        "lineWidth": 182.75,
+        "slack": 0.2,
+        "text": "Revenue grew 18 percent",
+        "wrapWidth": 182.95
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 40.0,
+        "w": 182.95,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "line 1 leaves 0.20pt of the wrap width",
+      "path": "/slides/0/children/0",
+      "rule": "text-tight-line",
+      "severity": "warning",
+      "slide": 1
+    }
+  ],
+  "errors": 0,
+  "ok": true,
+  "version": 1,
+  "warnings": 1
+}

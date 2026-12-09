@@ -1,0 +1,218 @@
+{
+  "deck": "order.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": null,
+      "frame": null,
+      "kind": "input",
+      "message": "font \"Pretendard\" weight 400 is declared more than once",
+      "path": "/fonts/1",
+      "rule": "font-duplicate",
+      "severity": "error",
+      "slide": null
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "title",
+      "frame": null,
+      "kind": "input",
+      "message": "id \"title\" is used more than once",
+      "path": "/slides/0/children/1/id",
+      "rule": "duplicate-id",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "title",
+      "frame": null,
+      "kind": "input",
+      "message": "text style \"lead\" is not defined",
+      "path": "/slides/0/children/1/style",
+      "rule": "style-unknown",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s1/2",
+      "frame": null,
+      "kind": "input",
+      "message": "font \"Pretendard\" weight 700 is not declared",
+      "path": "/slides/0/children/2/runs/1",
+      "rule": "font-missing",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s1/3",
+      "frame": null,
+      "kind": "input",
+      "message": "font \"Pretendard\" weight 700 is not declared",
+      "path": "/slides/0/children/3/runs/0",
+      "rule": "font-missing",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s1/4",
+      "frame": null,
+      "kind": "input",
+      "message": "character U+0009 is not allowed in this string",
+      "path": "/slides/0/children/4/text",
+      "rule": "text-control-char",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "title",
+      "frame": null,
+      "kind": "input",
+      "message": "id \"title\" is used more than once",
+      "path": "/slides/1/children/0/id",
+      "rule": "duplicate-id",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s2/0/0",
+      "frame": null,
+      "kind": "input",
+      "message": "font \"Pretendard\" weight 700 is not declared",
+      "path": "/slides/1/children/0/children/0/rows/0/cells/0",
+      "rule": "font-missing",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s2/0/0",
+      "frame": null,
+      "kind": "input",
+      "message": "font \"Pretendard\" weight 700 is not declared",
+      "path": "/slides/1/children/0/children/0/rows/0/cells/1",
+      "rule": "font-missing",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s2/0/0",
+      "frame": null,
+      "kind": "input",
+      "message": "font \"Pretendard\" weight 700 is not declared",
+      "path": "/slides/1/children/0/children/0/rows/0/cells/2",
+      "rule": "font-missing",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s2/0/0",
+      "frame": null,
+      "kind": "input",
+      "message": "row 1 has 3 cells but there are 2 columns",
+      "path": "/slides/1/children/0/children/0/rows/0",
+      "rule": "table-shape",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s2/0/0",
+      "frame": null,
+      "kind": "input",
+      "message": "headerRows 2 is more than the 1 rows",
+      "path": "/slides/1/children/0/children/0/headerRows",
+      "rule": "table-shape",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s2/1",
+      "frame": null,
+      "kind": "input",
+      "message": "too-many-decimals",
+      "path": "/slides/1/children/1/valueAxis",
+      "rule": "chart-axis",
+      "severity": "error",
+      "slide": 2
+    }
+  ],
+  "errors": 13,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

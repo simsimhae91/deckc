@@ -11,3 +11,15 @@
 .DS_Store
 .vscode/
 .idea/
+
+# benchmark and PowerPoint-comparison work files (tools/bench.sh, tools/ppt-check.sh); their reports
+# (bench/RESULTS.md, tools/out/compare.md and the images it names) are kept
+/bench/work/
+/bench/in/
+/bench/out/
+/tools/out/work/
+/tools/out/lo-profile/
+/tools/compare/target/
+
+# Office lock files (PowerPoint writes ~$name.pptx next to an open deck)
+~$*

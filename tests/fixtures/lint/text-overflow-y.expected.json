@@ -1,0 +1,64 @@
+{
+  "deck": "text-overflow-y.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "contentHeight": 38.0,
+        "lineHeight": 19,
+        "lines": 2,
+        "overflow": 8.0
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 30.0,
+        "w": 300.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "2 lines need 38.00pt but the box is 30.00pt tall (8.00pt over)",
+      "path": "/slides/0/children/0",
+      "rule": "text-overflow-y",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "ink": {
+          "h": 32.94,
+          "w": 44.33,
+          "x": 40.56,
+          "y": 41.58
+        },
+        "lineHeight": 19,
+        "maxOutside": 4.52,
+        "minLineHeightTop": null,
+        "outside": {
+          "bottom": 4.52,
+          "left": -0.56,
+          "right": -255.11,
+          "top": -1.58
+        },
+        "size": 16.0
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 30.0,
+        "w": 300.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "ink extends past the box by 4.52pt (bottom 4.52pt)",
+      "path": "/slides/0/children/0",
+      "rule": "text-ink-outside",
+      "severity": "warning",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 1
+}

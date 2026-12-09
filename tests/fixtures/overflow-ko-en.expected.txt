@@ -1,0 +1,16 @@
+error[overlap] slide 1 header-band: overlaps "ko-title" by 600.00x1.56pt
+warning[text-ink-outside] slide 1 ko-title: ink extends past the box by 1.56pt (top 1.56pt)
+error[text-overflow-y] slide 1 ko-body: 3 lines need 57.00pt but the box is 40.00pt tall (17.00pt over)
+warning[text-ink-outside] slide 1 ko-body: ink extends past the box by 13.55pt (bottom 13.55pt)
+error[overlap] slide 1 card-a: overlaps "card-b" by 20.00x130.00pt
+error[outside-parent] slide 1 card-a-note: extends past "card-a" by 52.00pt (right 52.00pt)
+error[overlap] slide 1 card-a-note: overlaps "card-b" by 72.00x11.00pt
+error[out-of-bounds] slide 1 ko-photo: extends past the slide by 50.00pt (right 50.00pt)
+error[text-overflow-y] slide 2 en-body: 2 lines need 38.00pt but the box is 30.00pt tall (8.00pt over)
+warning[text-ink-outside] slide 2 en-body: ink extends past the box by 6.61pt (bottom 6.61pt)
+error[text-overflow-x] slide 2 en-word: word "Supercalifragilisticexpialidocious" is 232.53pt wide but the wrap width is 120.00pt (112.53pt over)
+error[table-overflow-y] slide 2 en-table: rows need 97.60pt but the box is 60.00pt tall (37.60pt over)
+error[text-overflow-x] slide 2 en-table r2c1: word "Infrastructure" is 97.36pt wide but the wrap width is 85.60pt (11.76pt over)
+error[chart-label-overflow] slide 2 en-chart-names: category-label "Infrastructure services" needs 100.60pt but has 52.20pt
+error[chart-label-overflow] slide 2 en-chart-axis: value-label "10" needs 14.92pt but has 5.45pt
+12 error(s), 3 warning(s)

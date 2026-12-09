@@ -1,0 +1,46 @@
+{
+  "deck": "overlap.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "extent": {
+          "h": 120.0,
+          "w": 200.0,
+          "x": 100.0,
+          "y": 100.0
+        },
+        "intersection": {
+          "h": 120.0,
+          "w": 20.0,
+          "x": 280.0,
+          "y": 100.0
+        },
+        "other": "s1/1",
+        "otherExtent": {
+          "h": 120.0,
+          "w": 200.0,
+          "x": 280.0,
+          "y": 100.0
+        }
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 120.0,
+        "w": 200.0,
+        "x": 100.0,
+        "y": 100.0
+      },
+      "kind": "lint",
+      "message": "overlaps \"s1/1\" by 20.00x120.00pt",
+      "path": "/slides/0/children/0",
+      "rule": "overlap",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

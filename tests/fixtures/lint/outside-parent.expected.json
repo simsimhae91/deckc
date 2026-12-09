@@ -1,0 +1,47 @@
+{
+  "deck": "outside-parent.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "extent": {
+          "h": 40.0,
+          "w": 300.0,
+          "x": 40.0,
+          "y": 40.0
+        },
+        "maxOutside": 100.0,
+        "outside": {
+          "bottom": -80.0,
+          "left": 0.0,
+          "right": 100.0,
+          "top": 0.0
+        },
+        "parent": "card",
+        "parentFrame": {
+          "h": 120.0,
+          "w": 200.0,
+          "x": 40.0,
+          "y": 40.0
+        }
+      },
+      "element": "s1/0/0",
+      "frame": {
+        "h": 40.0,
+        "w": 300.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "extends past \"card\" by 100.00pt (right 100.00pt)",
+      "path": "/slides/0/children/0/children/0",
+      "rule": "outside-parent",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

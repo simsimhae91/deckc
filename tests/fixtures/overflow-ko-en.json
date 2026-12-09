@@ -1,0 +1,253 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  },
+  {
+   "family": "Pretendard",
+   "weight": 700,
+   "file": "fonts/Pretendard-Bold.otf"
+  }
+ ],
+ "textStyles": {
+  "body": {
+   "font": "Pretendard",
+   "size": 16
+  },
+  "title": {
+   "font": "Pretendard",
+   "size": 32,
+   "weight": 700
+  }
+ },
+ "slides": [
+  {
+   "id": "ko",
+   "children": [
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 0,
+      "top": 0
+     },
+     "width": 960,
+     "height": 64,
+     "type": "box",
+     "id": "header-band",
+     "fill": "#1E1B4B"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 40,
+      "top": 64
+     },
+     "width": 600,
+     "height": 32,
+     "type": "text",
+     "id": "ko-title",
+     "style": "title",
+     "lineHeight": 32,
+     "text": "2025년 3분기 실적 보고"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 40,
+      "top": 120
+     },
+     "width": 300,
+     "height": 40,
+     "type": "text",
+     "id": "ko-body",
+     "style": "body",
+     "text": "클라우드 매출은 전년 대비 18% 늘었고 모바일 부문은 신규 가입자 증가로 성장세를 이어 갔습니다."
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 40,
+      "top": 220
+     },
+     "width": 280,
+     "height": 150,
+     "type": "box",
+     "id": "card-a",
+     "fill": "#EEF2FF",
+     "radius": 8,
+     "padding": 12,
+     "align": "start",
+     "children": [
+      {
+       "type": "text",
+       "id": "card-a-note",
+       "style": "body",
+       "width": 320,
+       "shrink": 0,
+       "text": "카드보다 넓은 설명 상자"
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 300,
+      "top": 240
+     },
+     "width": 280,
+     "height": 150,
+     "type": "box",
+     "id": "card-b",
+     "fill": "#ECFDF5",
+     "radius": 8
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 800,
+      "top": 380
+     },
+     "width": 240,
+     "height": 135,
+     "type": "image",
+     "id": "ko-photo",
+     "src": "assets/speaker.png",
+     "alt": "스마트 스피커"
+    }
+   ]
+  },
+  {
+   "id": "en",
+   "children": [
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 40,
+      "top": 40
+     },
+     "width": 360,
+     "height": 30,
+     "type": "text",
+     "id": "en-body",
+     "style": "body",
+     "text": "Cloud revenue grew 18 percent year over year while mobile kept growing on new subscribers."
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 440,
+      "top": 40
+     },
+     "width": 120,
+     "height": 40,
+     "type": "text",
+     "id": "en-word",
+     "style": "body",
+     "text": "Supercalifragilisticexpialidocious"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 40,
+      "top": 120
+     },
+     "width": 400,
+     "height": 60,
+     "type": "table",
+     "id": "en-table",
+     "textStyle": "body",
+     "columns": [
+      1,
+      3
+     ],
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        "Segment",
+        "Revenue"
+       ]
+      },
+      {
+       "cells": [
+        "Infrastructure",
+        "5.2B"
+       ]
+      },
+      {
+       "cells": [
+        "Mobile",
+        "4.1B"
+       ]
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 480,
+      "top": 120
+     },
+     "width": 200,
+     "height": 200,
+     "type": "chart",
+     "id": "en-chart-names",
+     "chartType": "bar",
+     "font": "Pretendard",
+     "legend": "none",
+     "categories": [
+      "Infrastructure services",
+      "Mobile",
+      "Ads"
+     ],
+     "series": [
+      {
+       "name": "Revenue",
+       "values": [
+        52,
+        41,
+        18
+       ]
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 480,
+      "top": 340
+     },
+     "width": 300,
+     "height": 90,
+     "type": "chart",
+     "id": "en-chart-axis",
+     "chartType": "line",
+     "font": "Pretendard",
+     "legend": "none",
+     "categories": [
+      "Jul",
+      "Aug",
+      "Sep"
+     ],
+     "series": [
+      {
+       "name": "Visits",
+       "values": [
+        32,
+        41,
+        47
+       ]
+      }
+     ],
+     "valueAxis": {
+      "max": 100,
+      "majorUnit": 10
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+  "deck": "text-ink-outside.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "ink": {
+          "h": 28.44,
+          "w": 179.09,
+          "x": 40.81,
+          "y": 38.44
+        },
+        "lineHeight": 32,
+        "maxOutside": 1.56,
+        "minLineHeightTop": 35,
+        "outside": {
+          "bottom": -5.13,
+          "left": -0.81,
+          "right": -220.09,
+          "top": 1.56
+        },
+        "size": 32.0
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 32.0,
+        "w": 400.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "ink extends past the box by 1.56pt (top 1.56pt)",
+      "path": "/slides/0/children/0",
+      "rule": "text-ink-outside",
+      "severity": "warning",
+      "slide": 1
+    }
+  ],
+  "errors": 0,
+  "ok": true,
+  "version": 1,
+  "warnings": 1
+}

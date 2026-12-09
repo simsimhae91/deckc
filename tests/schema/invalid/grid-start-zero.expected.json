@@ -1,0 +1,9 @@
+{
+  "keyword": "minimum",
+  "location": {
+    "column": 16,
+    "line": 37
+  },
+  "path": "/slides/0/children/0/column/start",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/1/then/$ref/allOf/0/$ref/properties/column/$ref/properties/start/minimum"
+}

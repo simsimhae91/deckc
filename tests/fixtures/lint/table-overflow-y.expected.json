@@ -1,0 +1,30 @@
+{
+  "deck": "table-overflow-y.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "boxHeight": 40.0,
+        "overflow": 12.4,
+        "tableHeight": 52.4
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 52.4,
+        "w": 400.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "rows need 52.40pt but the box is 40.00pt tall (12.40pt over)",
+      "path": "/slides/0/children/0",
+      "rule": "table-overflow-y",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

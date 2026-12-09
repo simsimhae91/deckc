@@ -1,0 +1,40 @@
+{
+  "deck": "out-of-bounds.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "extent": {
+          "h": 100.0,
+          "w": 1000.0,
+          "x": 40.0,
+          "y": 40.0
+        },
+        "maxOutside": 80.0,
+        "outside": {
+          "bottom": -400.0,
+          "left": -40.0,
+          "right": 80.0,
+          "top": -40.0
+        }
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 100.0,
+        "w": 1000.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "extends past the slide by 80.00pt (right 80.00pt)",
+      "path": "/slides/0/children/0",
+      "rule": "out-of-bounds",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

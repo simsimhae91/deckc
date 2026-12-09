@@ -1,0 +1,9 @@
+{
+  "keyword": "minLength",
+  "location": {
+    "column": 14,
+    "line": 5
+  },
+  "path": "/fonts/0/family",
+  "schemaPath": "/properties/fonts/items/$ref/properties/family/minLength"
+}

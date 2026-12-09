@@ -1,0 +1,9 @@
+{
+  "keyword": "minLength",
+  "location": {
+    "column": 16,
+    "line": 44
+  },
+  "path": "/slides/0/children/0/series/0/name",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/5/then/$ref/properties/series/items/properties/name/$ref/minLength"
+}

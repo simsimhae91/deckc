@@ -1,0 +1,26 @@
+{
+  "deck": "file-unreadable.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": null,
+      "frame": null,
+      "kind": "input",
+      "message": "cannot read file-unreadable.json: Is a directory (os error 21)",
+      "path": null,
+      "rule": "file-unreadable",
+      "severity": "error",
+      "slide": null
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

@@ -1,0 +1,34 @@
+{
+  "deck": "chart-value-range.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "category": "3분기",
+        "categoryIndex": 3,
+        "max": 100.0,
+        "min": 0.0,
+        "series": "매출",
+        "seriesIndex": 1,
+        "value": 120.0
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 260.0,
+        "w": 420.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "value 120 of series \"매출\" at \"3분기\" is outside 0..100",
+      "path": "/slides/0/children/0",
+      "rule": "chart-value-range",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

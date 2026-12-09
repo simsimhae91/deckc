@@ -1,0 +1,9 @@
+{
+  "keyword": "enum",
+  "location": {
+    "column": 14,
+    "line": 33
+  },
+  "path": "/slides/0/children/0/type",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/properties/type/enum"
+}

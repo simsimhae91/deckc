@@ -1,0 +1,9 @@
+{
+  "keyword": "enum",
+  "location": {
+    "column": 14,
+    "line": 11
+  },
+  "path": "/fonts/1/weight",
+  "schemaPath": "/properties/fonts/items/$ref/properties/weight/$ref/enum"
+}

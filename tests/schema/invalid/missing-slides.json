@@ -1,0 +1,10 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  }
+ ]
+}

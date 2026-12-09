@@ -1,0 +1,46 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  },
+  {
+   "family": "Pretendard",
+   "weight": 700,
+   "file": "fonts/Pretendard-Bold.otf"
+  }
+ ],
+ "textStyles": {
+  "body": {
+   "font": "Pretendard",
+   "size": 16
+  },
+  "title": {
+   "font": "Pretendard",
+   "size": 32,
+   "weight": 700,
+   "lineHeight": 40
+  }
+ },
+ "slides": [
+  {
+   "padding": 40,
+   "gap": 12,
+   "children": [
+    {
+     "type": "text",
+     "style": "body",
+     "text": "오른쪽 위 꼬리표",
+     "position": "absolute",
+     "inset": {
+      "top": 16,
+      "right": 16
+     },
+     "allowOverlap": true
+    }
+   ]
+  }
+ ]
+}

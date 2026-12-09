@@ -1,0 +1,65 @@
+{
+  "deck": "glyph-missing.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "char": "🚀",
+        "codepoint": "U+1F680",
+        "font": "Pretendard",
+        "position": 8,
+        "weight": 400
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 40.0,
+        "w": 300.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "font \"Pretendard\" weight 400 has no glyph for U+1F680 \"🚀\"",
+      "path": "/slides/0/children/0",
+      "rule": "glyph-missing",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "ink": {
+          "h": 18.38,
+          "w": 91.28,
+          "x": 40.7,
+          "y": 39.41
+        },
+        "lineHeight": 19,
+        "maxOutside": 0.59,
+        "minLineHeightTop": 20,
+        "outside": {
+          "bottom": -22.22,
+          "left": -0.7,
+          "right": -208.02,
+          "top": 0.59
+        },
+        "size": 16.0
+      },
+      "element": "s1/0",
+      "frame": {
+        "h": 40.0,
+        "w": 300.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "ink extends past the box by 0.59pt (top 0.59pt)",
+      "path": "/slides/0/children/0",
+      "rule": "text-ink-outside",
+      "severity": "warning",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 1
+}

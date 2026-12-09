@@ -1,0 +1,456 @@
+{
+  "deck": "overflow-ko-en.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "extent": {
+          "h": 64.0,
+          "w": 960.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        "intersection": {
+          "h": 1.56,
+          "w": 600.0,
+          "x": 40.0,
+          "y": 62.44
+        },
+        "other": "ko-title",
+        "otherExtent": {
+          "h": 33.56,
+          "w": 600.0,
+          "x": 40.0,
+          "y": 62.44
+        }
+      },
+      "element": "header-band",
+      "frame": {
+        "h": 64.0,
+        "w": 960.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      "kind": "lint",
+      "message": "overlaps \"ko-title\" by 600.00x1.56pt",
+      "path": "/slides/0/children/0",
+      "rule": "overlap",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "ink": {
+          "h": 28.44,
+          "w": 314.0,
+          "x": 41.53,
+          "y": 62.44
+        },
+        "lineHeight": 32,
+        "maxOutside": 1.56,
+        "minLineHeightTop": 35,
+        "outside": {
+          "bottom": -5.13,
+          "left": -1.53,
+          "right": -284.47,
+          "top": 1.56
+        },
+        "size": 32.0
+      },
+      "element": "ko-title",
+      "frame": {
+        "h": 32.0,
+        "w": 600.0,
+        "x": 40.0,
+        "y": 64.0
+      },
+      "kind": "lint",
+      "message": "ink extends past the box by 1.56pt (top 1.56pt)",
+      "path": "/slides/0/children/1",
+      "rule": "text-ink-outside",
+      "severity": "warning",
+      "slide": 1
+    },
+    {
+      "details": {
+        "contentHeight": 57.0,
+        "lineHeight": 19,
+        "lines": 3,
+        "overflow": 17.0
+      },
+      "element": "ko-body",
+      "frame": {
+        "h": 40.0,
+        "w": 300.0,
+        "x": 40.0,
+        "y": 120.0
+      },
+      "kind": "lint",
+      "message": "3 lines need 57.00pt but the box is 40.00pt tall (17.00pt over)",
+      "path": "/slides/0/children/2",
+      "rule": "text-overflow-y",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "ink": {
+          "h": 52.0,
+          "w": 287.84,
+          "x": 40.55,
+          "y": 121.55
+        },
+        "lineHeight": 19,
+        "maxOutside": 13.55,
+        "minLineHeightTop": null,
+        "outside": {
+          "bottom": 13.55,
+          "left": -0.55,
+          "right": -11.61,
+          "top": -1.55
+        },
+        "size": 16.0
+      },
+      "element": "ko-body",
+      "frame": {
+        "h": 40.0,
+        "w": 300.0,
+        "x": 40.0,
+        "y": 120.0
+      },
+      "kind": "lint",
+      "message": "ink extends past the box by 13.55pt (bottom 13.55pt)",
+      "path": "/slides/0/children/2",
+      "rule": "text-ink-outside",
+      "severity": "warning",
+      "slide": 1
+    },
+    {
+      "details": {
+        "extent": {
+          "h": 150.0,
+          "w": 280.0,
+          "x": 40.0,
+          "y": 220.0
+        },
+        "intersection": {
+          "h": 130.0,
+          "w": 20.0,
+          "x": 300.0,
+          "y": 240.0
+        },
+        "other": "card-b",
+        "otherExtent": {
+          "h": 150.0,
+          "w": 280.0,
+          "x": 300.0,
+          "y": 240.0
+        }
+      },
+      "element": "card-a",
+      "frame": {
+        "h": 150.0,
+        "w": 280.0,
+        "x": 40.0,
+        "y": 220.0
+      },
+      "kind": "lint",
+      "message": "overlaps \"card-b\" by 20.00x130.00pt",
+      "path": "/slides/0/children/3",
+      "rule": "overlap",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "extent": {
+          "h": 19.0,
+          "w": 320.0,
+          "x": 52.0,
+          "y": 232.0
+        },
+        "maxOutside": 52.0,
+        "outside": {
+          "bottom": -119.0,
+          "left": -12.0,
+          "right": 52.0,
+          "top": -12.0
+        },
+        "parent": "card-a",
+        "parentFrame": {
+          "h": 150.0,
+          "w": 280.0,
+          "x": 40.0,
+          "y": 220.0
+        }
+      },
+      "element": "card-a-note",
+      "frame": {
+        "h": 19.0,
+        "w": 320.0,
+        "x": 52.0,
+        "y": 232.0
+      },
+      "kind": "lint",
+      "message": "extends past \"card-a\" by 52.00pt (right 52.00pt)",
+      "path": "/slides/0/children/3/children/0",
+      "rule": "outside-parent",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "extent": {
+          "h": 19.0,
+          "w": 320.0,
+          "x": 52.0,
+          "y": 232.0
+        },
+        "intersection": {
+          "h": 11.0,
+          "w": 72.0,
+          "x": 300.0,
+          "y": 240.0
+        },
+        "other": "card-b",
+        "otherExtent": {
+          "h": 150.0,
+          "w": 280.0,
+          "x": 300.0,
+          "y": 240.0
+        }
+      },
+      "element": "card-a-note",
+      "frame": {
+        "h": 19.0,
+        "w": 320.0,
+        "x": 52.0,
+        "y": 232.0
+      },
+      "kind": "lint",
+      "message": "overlaps \"card-b\" by 72.00x11.00pt",
+      "path": "/slides/0/children/3/children/0",
+      "rule": "overlap",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "extent": {
+          "h": 135.0,
+          "w": 180.0,
+          "x": 830.0,
+          "y": 380.0
+        },
+        "maxOutside": 50.0,
+        "outside": {
+          "bottom": -25.0,
+          "left": -830.0,
+          "right": 50.0,
+          "top": -380.0
+        }
+      },
+      "element": "ko-photo",
+      "frame": {
+        "h": 135.0,
+        "w": 240.0,
+        "x": 800.0,
+        "y": 380.0
+      },
+      "kind": "lint",
+      "message": "extends past the slide by 50.00pt (right 50.00pt)",
+      "path": "/slides/0/children/5",
+      "rule": "out-of-bounds",
+      "severity": "error",
+      "slide": 1
+    },
+    {
+      "details": {
+        "contentHeight": 38.0,
+        "lineHeight": 19,
+        "lines": 2,
+        "overflow": 8.0
+      },
+      "element": "en-body",
+      "frame": {
+        "h": 30.0,
+        "w": 360.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "2 lines need 38.00pt but the box is 30.00pt tall (8.00pt over)",
+      "path": "/slides/1/children/0",
+      "rule": "text-overflow-y",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "ink": {
+          "h": 33.83,
+          "w": 333.22,
+          "x": 40.41,
+          "y": 42.78
+        },
+        "lineHeight": 19,
+        "maxOutside": 6.61,
+        "minLineHeightTop": null,
+        "outside": {
+          "bottom": 6.61,
+          "left": -0.41,
+          "right": -26.38,
+          "top": -2.78
+        },
+        "size": 16.0
+      },
+      "element": "en-body",
+      "frame": {
+        "h": 30.0,
+        "w": 360.0,
+        "x": 40.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "ink extends past the box by 6.61pt (bottom 6.61pt)",
+      "path": "/slides/1/children/0",
+      "rule": "text-ink-outside",
+      "severity": "warning",
+      "slide": 2
+    },
+    {
+      "details": {
+        "line": 1,
+        "lineWidth": 118.91,
+        "overflow": 112.53,
+        "text": "Supercalifragilist",
+        "word": "Supercalifragilisticexpialidocious",
+        "wordWidth": 232.53,
+        "wrapWidth": 120.0
+      },
+      "element": "en-word",
+      "frame": {
+        "h": 40.0,
+        "w": 120.0,
+        "x": 440.0,
+        "y": 40.0
+      },
+      "kind": "lint",
+      "message": "word \"Supercalifragilisticexpialidocious\" is 232.53pt wide but the wrap width is 120.00pt (112.53pt over)",
+      "path": "/slides/1/children/1",
+      "rule": "text-overflow-x",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "boxHeight": 60.0,
+        "overflow": 37.6,
+        "tableHeight": 97.6
+      },
+      "element": "en-table",
+      "frame": {
+        "h": 97.6,
+        "w": 400.0,
+        "x": 40.0,
+        "y": 120.0
+      },
+      "kind": "lint",
+      "message": "rows need 97.60pt but the box is 60.00pt tall (37.60pt over)",
+      "path": "/slides/1/children/2",
+      "rule": "table-overflow-y",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "cell": {
+          "column": 1,
+          "row": 2
+        },
+        "line": 1,
+        "lineWidth": 82.92,
+        "overflow": 11.76,
+        "text": "Infrastructu",
+        "word": "Infrastructure",
+        "wordWidth": 97.36,
+        "wrapWidth": 85.6
+      },
+      "element": "en-table",
+      "frame": {
+        "h": 45.2,
+        "w": 100.0,
+        "x": 40.0,
+        "y": 146.2
+      },
+      "kind": "lint",
+      "message": "word \"Infrastructure\" is 97.36pt wide but the wrap width is 85.60pt (11.76pt over)",
+      "path": "/slides/1/children/2/rows/1/cells/0",
+      "rule": "text-overflow-x",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "check": "width",
+        "index": 1,
+        "limit": 52.2,
+        "need": 100.6,
+        "part": "category-label",
+        "rect": {
+          "h": 11.93,
+          "w": 100.6,
+          "x": 483.45,
+          "y": 302.98
+        },
+        "text": "Infrastructure services"
+      },
+      "element": "en-chart-names",
+      "frame": {
+        "h": 200.0,
+        "w": 200.0,
+        "x": 480.0,
+        "y": 120.0
+      },
+      "kind": "lint",
+      "message": "category-label \"Infrastructure services\" needs 100.60pt but has 52.20pt",
+      "path": "/slides/1/children/3",
+      "rule": "chart-label-overflow",
+      "severity": "error",
+      "slide": 2
+    },
+    {
+      "details": {
+        "check": "spacing",
+        "index": 2,
+        "limit": 5.45,
+        "need": 14.92,
+        "part": "value-label",
+        "rect": {
+          "h": 11.93,
+          "w": 10.34,
+          "x": 489.96,
+          "y": 393.03
+        },
+        "text": "10"
+      },
+      "element": "en-chart-axis",
+      "frame": {
+        "h": 90.0,
+        "w": 300.0,
+        "x": 480.0,
+        "y": 340.0
+      },
+      "kind": "lint",
+      "message": "value-label \"10\" needs 14.92pt but has 5.45pt",
+      "path": "/slides/1/children/4",
+      "rule": "chart-label-overflow",
+      "severity": "error",
+      "slide": 2
+    }
+  ],
+  "errors": 12,
+  "ok": false,
+  "version": 1,
+  "warnings": 3
+}

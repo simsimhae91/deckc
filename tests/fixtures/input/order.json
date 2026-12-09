@@ -1,0 +1,129 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  },
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  }
+ ],
+ "textStyles": {
+  "body": {
+   "font": "Pretendard",
+   "size": 16
+  }
+ },
+ "slides": [
+  {
+   "id": "cover",
+   "padding": 40,
+   "gap": 12,
+   "children": [
+    {
+     "type": "text",
+     "style": "body",
+     "text": "표지",
+     "id": "title"
+    },
+    {
+     "type": "text",
+     "style": "lead",
+     "text": "부제",
+     "id": "title"
+    },
+    {
+     "type": "text",
+     "style": "body",
+     "runs": [
+      {
+       "text": "매출 "
+      },
+      {
+       "text": "128억",
+       "weight": 700
+      },
+      {
+       "text": " 달성",
+       "weight": 700
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "style": "body",
+     "runs": [
+      {
+       "text": "이익 ",
+       "weight": 700
+      },
+      {
+       "text": "21억"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "style": "body",
+     "text": "탭\t문자"
+    }
+   ]
+  },
+  {
+   "padding": 40,
+   "gap": 12,
+   "children": [
+    {
+     "type": "box",
+     "id": "title",
+     "children": [
+      {
+       "type": "table",
+       "textStyle": "body",
+       "columns": [
+        1,
+        1
+       ],
+       "rows": [
+        {
+         "cells": [
+          "가",
+          "나",
+          "다"
+         ]
+        }
+       ],
+       "headerRows": 2
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "chartType": "bar",
+     "font": "Pretendard",
+     "width": 300,
+     "height": 200,
+     "categories": [
+      "가"
+     ],
+     "series": [
+      {
+       "name": "매출",
+       "values": [
+        1
+       ]
+      }
+     ],
+     "valueAxis": {
+      "min": -1,
+      "max": 1e-05
+     }
+    }
+   ]
+  }
+ ]
+}

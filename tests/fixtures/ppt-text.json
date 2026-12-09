@@ -1,0 +1,511 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  },
+  {
+   "family": "Pretendard",
+   "weight": 700,
+   "file": "fonts/Pretendard-Bold.otf"
+  },
+  {
+   "family": "Noto Sans KR",
+   "weight": 400,
+   "file": "fonts/NotoSansKR-Regular.ttf"
+  },
+  {
+   "family": "Noto Sans KR",
+   "weight": 700,
+   "file": "fonts/NotoSansKR-Bold.ttf"
+  }
+ ],
+ "textStyles": {
+  "body": {
+   "font": "Pretendard",
+   "size": 16,
+   "lineHeight": 24,
+   "color": "#1F2937"
+  },
+  "noto": {
+   "font": "Noto Sans KR",
+   "size": 16,
+   "lineHeight": 24,
+   "color": "#1F2937"
+  },
+  "cell": {
+   "font": "Pretendard",
+   "size": 13,
+   "lineHeight": 18,
+   "color": "#111827"
+  }
+ },
+ "slides": [
+  {
+   "id": "text",
+   "children": [
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 40
+     },
+     "width": 400,
+     "height": 40,
+     "type": "text",
+     "style": "body",
+     "text": "분기 실적 발표",
+     "size": 32,
+     "lineHeight": 32,
+     "weight": 700,
+     "id": "tight-ko"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 500,
+      "top": 40
+     },
+     "width": 400,
+     "height": 40,
+     "type": "text",
+     "style": "body",
+     "text": "Quarterly Results",
+     "size": 32,
+     "lineHeight": 28,
+     "weight": 700,
+     "id": "tight-en"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 120
+     },
+     "width": 260,
+     "height": 80,
+     "type": "text",
+     "style": "body",
+     "text": "왼쪽 맞춤 문단입니다. 줄이 바뀌는 긴 문장을 넣었습니다.",
+     "align": "left",
+     "id": "align-left"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 350,
+      "top": 120
+     },
+     "width": 260,
+     "height": 80,
+     "type": "text",
+     "style": "body",
+     "text": "가운데 맞춤 Centered text 문단",
+     "align": "center",
+     "id": "align-center"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 652,
+      "top": 120
+     },
+     "width": 260,
+     "height": 80,
+     "type": "text",
+     "style": "body",
+     "text": "오른쪽 맞춤 Right aligned 문단",
+     "align": "right",
+     "id": "align-right"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 230
+     },
+     "width": 420,
+     "height": 60,
+     "type": "text",
+     "id": "bold-runs",
+     "style": "body",
+     "runs": [
+      {
+       "text": "매출은 "
+      },
+      {
+       "text": "1,284억 원",
+       "weight": 700,
+       "color": "#4F46E5"
+      },
+      {
+       "text": " 으로 "
+      },
+      {
+       "text": "18% 증가",
+       "weight": 700,
+       "color": "#059669"
+      },
+      {
+       "text": " 했습니다."
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 500,
+      "top": 230
+     },
+     "width": 412,
+     "height": 130,
+     "type": "text",
+     "style": "body",
+     "text": "첫째 문단은 한 줄입니다.\n둘째 문단은 Noto Sans KR 이 아닌 Pretendard 로 씁니다.\n\n넷째 문단 앞에 빈 문단이 있습니다.",
+     "id": "paragraphs"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 320
+     },
+     "width": 420,
+     "height": 90,
+     "type": "text",
+     "style": "noto",
+     "text": "본고딕 계열 Noto Sans KR 글꼴로 쓴 상자입니다. English words mixed in.",
+     "id": "noto-box"
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 440
+     },
+     "width": 420,
+     "height": 60,
+     "type": "text",
+     "id": "noto-bold",
+     "style": "noto",
+     "runs": [
+      {
+       "text": "굵은 ",
+       "weight": 700
+      },
+      {
+       "text": "Noto Sans KR",
+       "weight": 700,
+       "color": "#B91C1C"
+      },
+      {
+       "text": " 과 보통 글꼴"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "children": [
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 40
+     },
+     "width": 400,
+     "type": "table",
+     "id": "table-wrap",
+     "textStyle": "cell",
+     "columns": [
+      1,
+      2
+     ],
+     "headerRows": 1,
+     "headerFill": "#EEF2FF",
+     "rows": [
+      {
+       "cells": [
+        "항목",
+        "설명"
+       ]
+      },
+      {
+       "cells": [
+        "클라우드 오디오",
+        "기업 고객에게 회의실 음향을 구독으로 제공하는 서비스입니다."
+       ]
+      },
+      {
+       "cells": [
+        "Aero",
+        "360° speaker with voice assistant, launched in August."
+       ]
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 500,
+      "top": 40
+     },
+     "width": 412,
+     "border": {
+      "width": 1.5,
+      "color": "#6366F1"
+     },
+     "type": "table",
+     "id": "table-numbers",
+     "textStyle": "cell",
+     "columns": [
+      2,
+      1,
+      1,
+      1
+     ],
+     "headerRows": 1,
+     "headerFill": "#EEF2FF",
+     "rows": [
+      {
+       "cells": [
+        "부문",
+        "2분기",
+        "3분기",
+        "증감"
+       ]
+      },
+      {
+       "cells": [
+        "클라우드",
+        "452",
+        "518",
+        "+14.6%"
+       ]
+      },
+      {
+       "cells": [
+        "스피커",
+        "281",
+        "379",
+        "+34.9%"
+       ]
+      },
+      {
+       "cells": [
+        "헤드폰",
+        "198",
+        "201",
+        "+1.5%"
+       ]
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 300
+     },
+     "width": 864,
+     "border": {
+      "width": 0,
+      "color": "#FFFFFF"
+     },
+     "type": "table",
+     "id": "table-fills",
+     "textStyle": "cell",
+     "columns": [
+      1,
+      1,
+      1,
+      2
+     ],
+     "headerRows": 1,
+     "headerFill": "#EEF2FF",
+     "rows": [
+      {
+       "cells": [
+        "지역",
+        "담당",
+        "목표",
+        "비고"
+       ]
+      },
+      {
+       "cells": [
+        "유럽",
+        "김하늘",
+        "320억",
+        "독일·프랑스·네덜란드"
+       ],
+       "fill": "#F0FDF4"
+      },
+      {
+       "cells": [
+        "일본",
+        "이도윤",
+        "150억",
+        {
+         "text": "10월 도쿄 사무소 개설",
+         "fill": "#FEF3C7",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "charts",
+   "children": [
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 40
+     },
+     "width": 420,
+     "height": 220,
+     "type": "chart",
+     "id": "chart-8-bottom",
+     "font": "Pretendard",
+     "chartType": "bar",
+     "labelSize": 8,
+     "legend": "bottom",
+     "categories": [
+      "1분기",
+      "2분기",
+      "3분기",
+      "4분기"
+     ],
+     "series": [
+      {
+       "name": "매출",
+       "values": [
+        92,
+        110,
+        128,
+        141
+       ]
+      },
+      {
+       "name": "이익",
+       "values": [
+        12,
+        15,
+        21,
+        26
+       ]
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 500,
+      "top": 40
+     },
+     "width": 412,
+     "height": 220,
+     "type": "chart",
+     "id": "chart-12-right",
+     "font": "Pretendard",
+     "chartType": "line",
+     "labelSize": 12,
+     "legend": "right",
+     "categories": [
+      "7월",
+      "8월",
+      "9월"
+     ],
+     "series": [
+      {
+       "name": "방문",
+       "values": [
+        3.2,
+        4.1,
+        4.7
+       ]
+      },
+      {
+       "name": "Revenue (USD)",
+       "values": [
+        2.1,
+        2.8,
+        3.3
+       ]
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 48,
+      "top": 290
+     },
+     "width": 420,
+     "height": 240,
+     "type": "chart",
+     "id": "chart-18-bottom",
+     "font": "Pretendard",
+     "chartType": "bar",
+     "labelSize": 18,
+     "legend": "bottom",
+     "categories": [
+      "서울",
+      "부산"
+     ],
+     "series": [
+      {
+       "name": "2025",
+       "values": [
+        48,
+        31
+       ]
+      }
+     ]
+    },
+    {
+     "position": "absolute",
+     "inset": {
+      "left": 500,
+      "top": 290
+     },
+     "width": 412,
+     "height": 220,
+     "type": "chart",
+     "id": "chart-names",
+     "font": "Pretendard",
+     "chartType": "bar",
+     "labelSize": 12,
+     "legend": "right",
+     "categories": [
+      " 앞뒤 공백 ",
+      "보통"
+     ],
+     "series": [
+      {
+       "name": "_x0041_",
+       "values": [
+        5,
+        7
+       ]
+      },
+      {
+       "name": "B",
+       "values": [
+        4,
+        6
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

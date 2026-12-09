@@ -1,0 +1,1007 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:deckc:schema:lint-report:1",
+  "title": "deckc lint --json report (version 1)",
+  "description": "Printed on stdout by `deckc lint --json`. Lengths are pt rounded to 2 decimals. See lint.md and cli.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "deckc",
+    "deck",
+    "ok",
+    "errors",
+    "warnings",
+    "diagnostics"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "deckc": {
+      "type": "string",
+      "description": "deckc version (Cargo package version)",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "deck": {
+      "type": "string",
+      "description": "deck path exactly as given on the command line"
+    },
+    "ok": {
+      "type": "boolean",
+      "description": "true when errors is 0"
+    },
+    "errors": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "warnings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostic"
+      }
+    }
+  },
+  "$defs": {
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "w": {
+          "type": "number"
+        },
+        "h": {
+          "type": "number"
+        }
+      }
+    },
+    "sides": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "properties": {
+        "top": {
+          "type": "number"
+        },
+        "right": {
+          "type": "number"
+        },
+        "bottom": {
+          "type": "number"
+        },
+        "left": {
+          "type": "number"
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row",
+        "column"
+      ],
+      "properties": {
+        "row": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "glyph-missing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "char",
+        "codepoint",
+        "font",
+        "weight",
+        "position"
+      ],
+      "properties": {
+        "char": {
+          "type": "string"
+        },
+        "codepoint": {
+          "type": "string",
+          "pattern": "^U\\+[0-9A-F]{4,6}$"
+        },
+        "font": {
+          "type": "string"
+        },
+        "weight": {
+          "enum": [
+            400,
+            700
+          ]
+        },
+        "cell": {
+          "$ref": "#/$defs/cell"
+        },
+        "chartPart": {
+          "enum": [
+            "value-label",
+            "category-label",
+            "legend"
+          ]
+        },
+        "run": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "run number when the text is given as runs"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "character number (Unicode scalar values, 1-based) of the first occurrence in its string"
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "chart only: tick, category or series number"
+        }
+      }
+    },
+    "text-overflow-y": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lines",
+        "lineHeight",
+        "contentHeight",
+        "overflow"
+      ],
+      "properties": {
+        "lines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lineHeight": {
+          "type": "integer"
+        },
+        "contentHeight": {
+          "type": "number"
+        },
+        "overflow": {
+          "type": "number"
+        }
+      }
+    },
+    "text-overflow-x": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line",
+        "text",
+        "lineWidth",
+        "wrapWidth",
+        "word",
+        "wordWidth",
+        "overflow"
+      ],
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "lineWidth": {
+          "type": "number"
+        },
+        "wrapWidth": {
+          "type": "number"
+        },
+        "overflow": {
+          "type": "number"
+        },
+        "cell": {
+          "$ref": "#/$defs/cell"
+        },
+        "word": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "wordWidth": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "table-overflow-y": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tableHeight",
+        "boxHeight",
+        "overflow"
+      ],
+      "properties": {
+        "tableHeight": {
+          "type": "number"
+        },
+        "boxHeight": {
+          "type": "number"
+        },
+        "overflow": {
+          "type": "number"
+        }
+      }
+    },
+    "chart-plot-too-small": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "plot"
+      ],
+      "properties": {
+        "plot": {
+          "$ref": "#/$defs/rect"
+        }
+      }
+    },
+    "chart-value-range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "series",
+        "seriesIndex",
+        "category",
+        "categoryIndex",
+        "value",
+        "min",
+        "max"
+      ],
+      "properties": {
+        "series": {
+          "type": "string"
+        },
+        "seriesIndex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "category": {
+          "type": "string"
+        },
+        "categoryIndex": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "value": {
+          "type": "number"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      }
+    },
+    "chart-label-overflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "check",
+        "part",
+        "index",
+        "text",
+        "need",
+        "limit",
+        "rect"
+      ],
+      "properties": {
+        "check": {
+          "enum": [
+            "spacing",
+            "width",
+            "frame"
+          ]
+        },
+        "part": {
+          "enum": [
+            "value-label",
+            "category-label",
+            "legend-label"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "need": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number",
+          "description": "0 when check is frame"
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        }
+      }
+    },
+    "chart-legend-overflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position",
+        "need",
+        "limit",
+        "rect"
+      ],
+      "properties": {
+        "position": {
+          "enum": [
+            "bottom",
+            "right"
+          ]
+        },
+        "need": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        }
+      }
+    },
+    "out-of-bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extent",
+        "outside",
+        "maxOutside"
+      ],
+      "properties": {
+        "extent": {
+          "$ref": "#/$defs/rect"
+        },
+        "outside": {
+          "$ref": "#/$defs/sides"
+        },
+        "maxOutside": {
+          "type": "number"
+        }
+      }
+    },
+    "outside-parent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parent",
+        "parentFrame",
+        "extent",
+        "outside",
+        "maxOutside"
+      ],
+      "properties": {
+        "parent": {
+          "type": "string"
+        },
+        "parentFrame": {
+          "$ref": "#/$defs/rect"
+        },
+        "extent": {
+          "$ref": "#/$defs/rect"
+        },
+        "outside": {
+          "$ref": "#/$defs/sides"
+        },
+        "maxOutside": {
+          "type": "number"
+        }
+      }
+    },
+    "overlap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "other",
+        "otherExtent",
+        "extent",
+        "intersection"
+      ],
+      "properties": {
+        "other": {
+          "type": "string"
+        },
+        "otherExtent": {
+          "$ref": "#/$defs/rect"
+        },
+        "extent": {
+          "$ref": "#/$defs/rect"
+        },
+        "intersection": {
+          "$ref": "#/$defs/rect"
+        }
+      }
+    },
+    "text-ink-outside": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ink",
+        "outside",
+        "maxOutside",
+        "size",
+        "lineHeight",
+        "minLineHeightTop"
+      ],
+      "properties": {
+        "ink": {
+          "$ref": "#/$defs/rect"
+        },
+        "outside": {
+          "$ref": "#/$defs/sides"
+        },
+        "maxOutside": {
+          "type": "number"
+        },
+        "size": {
+          "type": "number"
+        },
+        "lineHeight": {
+          "type": "integer"
+        },
+        "minLineHeightTop": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cell": {
+          "$ref": "#/$defs/cell"
+        }
+      }
+    },
+    "text-tight-line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line",
+        "text",
+        "lineWidth",
+        "wrapWidth",
+        "slack"
+      ],
+      "properties": {
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "lineWidth": {
+          "type": "number"
+        },
+        "wrapWidth": {
+          "type": "number"
+        },
+        "slack": {
+          "type": "number"
+        },
+        "cell": {
+          "$ref": "#/$defs/cell"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "location",
+        "file",
+        "keyword",
+        "schemaPath"
+      ],
+      "properties": {
+        "location": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "line",
+            "column"
+          ],
+          "properties": {
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "column": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "keyword": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "schema rule only: the JSON Schema keyword that failed (last segment of schemaPath)"
+        },
+        "schemaPath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "schema rule only: the keyword's evaluation path as the jsonschema crate reports it (schema_path; JSON Schema 'keywordLocation', which passes through $ref), not a pointer into the file"
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "kind",
+        "severity",
+        "slide",
+        "element",
+        "path",
+        "frame",
+        "message",
+        "details"
+      ],
+      "properties": {
+        "rule": {
+          "enum": [
+            "file-unreadable",
+            "json-syntax",
+            "schema",
+            "duplicate-id",
+            "font-duplicate",
+            "font-unreadable",
+            "font-family-mismatch",
+            "font-weight-mismatch",
+            "style-unknown",
+            "style-incomplete",
+            "font-missing",
+            "text-control-char",
+            "image-unreadable",
+            "table-shape",
+            "chart-shape",
+            "chart-axis",
+            "grid-placement-in-flex",
+            "glyph-missing",
+            "text-overflow-y",
+            "text-overflow-x",
+            "table-overflow-y",
+            "chart-plot-too-small",
+            "chart-value-range",
+            "chart-label-overflow",
+            "chart-legend-overflow",
+            "out-of-bounds",
+            "outside-parent",
+            "overlap",
+            "text-ink-outside",
+            "text-tight-line"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "input",
+            "lint"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning"
+          ]
+        },
+        "slide": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "element": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "JSON Pointer (RFC 6901) into the deck file"
+        },
+        "frame": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/rect"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "glyph-missing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/glyph-missing"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "text-overflow-y"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/text-overflow-y"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "text-overflow-x"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/text-overflow-x"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "table-overflow-y"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/table-overflow-y"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "chart-plot-too-small"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/chart-plot-too-small"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "chart-value-range"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/chart-value-range"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "chart-label-overflow"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/chart-label-overflow"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "chart-legend-overflow"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/chart-legend-overflow"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "out-of-bounds"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/out-of-bounds"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "outside-parent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/outside-parent"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "overlap"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/overlap"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "text-ink-outside"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/text-ink-outside"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "warning"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "const": "text-tight-line"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/text-tight-line"
+              },
+              "kind": {
+                "const": "lint"
+              },
+              "severity": {
+                "const": "warning"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rule": {
+                "enum": [
+                  "file-unreadable",
+                  "json-syntax",
+                  "schema",
+                  "duplicate-id",
+                  "font-duplicate",
+                  "font-unreadable",
+                  "font-family-mismatch",
+                  "font-weight-mismatch",
+                  "style-unknown",
+                  "style-incomplete",
+                  "font-missing",
+                  "text-control-char",
+                  "image-unreadable",
+                  "table-shape",
+                  "chart-shape",
+                  "chart-axis",
+                  "grid-placement-in-flex"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "details": {
+                "$ref": "#/$defs/input"
+              },
+              "kind": {
+                "const": "input"
+              },
+              "severity": {
+                "const": "error"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

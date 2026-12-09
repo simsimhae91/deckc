@@ -1,0 +1,9 @@
+{
+  "keyword": "additionalProperties",
+  "location": {
+    "column": 3,
+    "line": 28
+  },
+  "path": "/slides/0",
+  "schemaPath": "/properties/slides/items/$ref/additionalProperties"
+}

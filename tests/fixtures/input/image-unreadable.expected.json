@@ -1,0 +1,26 @@
+{
+  "deck": "image-unreadable.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": "{dir}/assets/product-missing.png",
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s1/0",
+      "frame": null,
+      "kind": "input",
+      "message": "cannot read image {dir}/assets/product-missing.png: cannot read file: No such file or directory (os error 2)",
+      "path": "/slides/0/children/0/src",
+      "rule": "image-unreadable",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

@@ -1,0 +1,26 @@
+{
+  "deck": "font-weight-mismatch.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": "{dir}/fonts/Pretendard-Regular.otf",
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": null,
+      "frame": null,
+      "kind": "input",
+      "message": "{dir}/fonts/Pretendard-Regular.otf is not a bold face",
+      "path": "/fonts/1/weight",
+      "rule": "font-weight-mismatch",
+      "severity": "error",
+      "slide": null
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

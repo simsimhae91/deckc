@@ -1,0 +1,30 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  }
+ ],
+ "slides": [
+  {
+   "children": [
+    {
+     "type": "text",
+     "style": "body",
+     "text": "가",
+     "align": "justify"
+    }
+   ]
+  },
+  {
+   "children": [
+    {
+     "type": "box",
+     "fill": "red"
+    }
+   ]
+  }
+ ]
+}

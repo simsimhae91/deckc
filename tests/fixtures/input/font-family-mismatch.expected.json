@@ -1,0 +1,26 @@
+{
+  "deck": "font-family-mismatch.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": "{dir}/fonts/NotoSansKR-Bold.ttf",
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": null,
+      "frame": null,
+      "kind": "input",
+      "message": "{dir}/fonts/NotoSansKR-Bold.ttf has family name(s) \"Noto Sans KR\", not \"Pretendard\"",
+      "path": "/fonts/1/family",
+      "rule": "font-family-mismatch",
+      "severity": "error",
+      "slide": null
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

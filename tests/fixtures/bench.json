@@ -1,0 +1,3432 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  },
+  {
+   "family": "Pretendard",
+   "weight": 700,
+   "file": "fonts/Pretendard-Bold.otf"
+  }
+ ],
+ "textStyles": {
+  "kicker": {
+   "font": "Pretendard",
+   "size": 14,
+   "weight": 700,
+   "color": "#4F46E5"
+  },
+  "h1": {
+   "font": "Pretendard",
+   "size": 30,
+   "weight": 700,
+   "lineHeight": 40,
+   "color": "#111827"
+  },
+  "body": {
+   "font": "Pretendard",
+   "size": 16,
+   "lineHeight": 24,
+   "color": "#374151"
+  },
+  "small": {
+   "font": "Pretendard",
+   "size": 12,
+   "lineHeight": 18,
+   "color": "#6B7280"
+  },
+  "kpi": {
+   "font": "Pretendard",
+   "size": 34,
+   "weight": 700,
+   "lineHeight": 44,
+   "color": "#111827"
+  },
+  "cell": {
+   "font": "Pretendard",
+   "size": 14,
+   "lineHeight": 20,
+   "color": "#1F2937"
+  }
+ },
+ "slides": [
+  {
+   "id": "cover",
+   "background": "#1C2454",
+   "children": [
+    {
+     "type": "image",
+     "id": "cover-photo",
+     "src": "assets/skyline.jpg",
+     "fit": "cover",
+     "position": "absolute",
+     "inset": {
+      "left": 0,
+      "top": 240
+     },
+     "width": 960,
+     "height": 300,
+     "alt": "해 질 녘 도시 풍경"
+    },
+    {
+     "type": "box",
+     "id": "cover-text",
+     "position": "absolute",
+     "inset": {
+      "left": 64,
+      "top": 48
+     },
+     "width": 620,
+     "gap": 14,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "NURI AUDIO · 2025년 3분기",
+       "color": "#A5B4FC"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "3분기 경영 실적 보고",
+       "size": 44,
+       "lineHeight": 56,
+       "color": "#FFFFFF"
+      },
+      {
+       "type": "text",
+       "style": "body",
+       "text": "클라우드 오디오와 Aero 스피커가 이끈 분기, 매출 1,284억 원",
+       "size": 20,
+       "lineHeight": 30,
+       "color": "#E0E7FF"
+      },
+      {
+       "type": "text",
+       "style": "small",
+       "text": "2025년 10월 14일 · 재무전략실",
+       "color": "#C7D2FE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "요약"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "숫자로 본 3분기"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "display": "grid",
+     "columns": [
+      "1fr",
+      "1fr",
+      "1fr",
+      "1fr"
+     ],
+     "gap": 16,
+     "children": [
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "매출"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1,284억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "전년 대비 +18.2%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "212억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익률 16.5%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "신규 기업 고객"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "3,450곳"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "2분기보다 +410곳",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "반품률"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1.8%"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "목표 2.0% 이내",
+         "color": "#2563EB",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "orientation": "horizontal",
+     "stroke": {
+      "width": 1,
+      "color": "#E5E7EB"
+     }
+    },
+    {
+     "type": "text",
+     "style": "body",
+     "text": "클라우드 구독 매출이 처음으로 전체의 40%를 넘었습니다. Aero 스피커는 출시 8주 만에 12만 대가 팔렸고, 유럽 판매가 예상보다 빠르게 늘었습니다."
+    }
+   ],
+   "id": "summary"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "매출 추이"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "월별 매출 (억 원)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 24,
+     "grow": 1,
+     "children": [
+      {
+       "type": "chart",
+       "id": "trend-chart",
+       "chartType": "line",
+       "font": "Pretendard",
+       "labelSize": 12,
+       "grow": 1,
+       "basis": 0,
+       "legend": "right",
+       "lineWidth": 2.5,
+       "categories": [
+        "1월",
+        "2월",
+        "3월",
+        "4월",
+        "5월",
+        "6월",
+        "7월",
+        "8월",
+        "9월"
+       ],
+       "series": [
+        {
+         "name": "2025년",
+         "values": [
+          118,
+          124,
+          131,
+          129,
+          137,
+          142,
+          151,
+          163,
+          171
+         ],
+         "color": "#4F46E5"
+        },
+        {
+         "name": "2024년",
+         "values": [
+          102,
+          104,
+          109,
+          111,
+          115,
+          118,
+          124,
+          128,
+          133
+         ],
+         "color": "#94A3B8"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 240,
+       "gap": 12,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "9월 매출 171억 원",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "• 8월부터 Aero 출고가 늘며 월 매출이 두 달 연속 10억 원 이상 올랐습니다.\n• 2024년 같은 달보다 28.6% 많습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "trend"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "부문별 실적"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "부문별 분기 매출 (억 원)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 24,
+     "grow": 1,
+     "children": [
+      {
+       "type": "chart",
+       "id": "segment-chart",
+       "chartType": "bar",
+       "font": "Pretendard",
+       "labelSize": 12,
+       "grow": 1,
+       "basis": 0,
+       "legend": "bottom",
+       "gapWidth": 60,
+       "categories": [
+        "클라우드",
+        "스피커",
+        "헤드폰",
+        "라이선스"
+       ],
+       "series": [
+        {
+         "name": "2분기",
+         "values": [
+          452,
+          281,
+          198,
+          92
+         ],
+         "color": "#A5B4FC"
+        },
+        {
+         "name": "3분기",
+         "values": [
+          518,
+          379,
+          201,
+          96
+         ],
+         "color": "#4F46E5"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 250,
+       "gap": 10,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "스피커 +34.9%",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "Aero 출시로 스피커 부문이 가장 크게 늘었습니다. 헤드폰은 신제품 공백으로 제자리였습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "segments"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "부문 표"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "부문별 매출과 수익성"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "segment-table",
+     "textStyle": "cell",
+     "columns": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "headerRows": 1,
+     "headerFill": "#EEF2FF",
+     "border": {
+      "width": 0.75,
+      "color": "#CBD5E1"
+     },
+     "cellPadding": {
+      "top": 8,
+      "right": 12,
+      "bottom": 8,
+      "left": 12
+     },
+     "rows": [
+      {
+       "cells": [
+        "부문",
+        "3분기 매출",
+        "전 분기 대비",
+        "영업이익률"
+       ]
+      },
+      {
+       "cells": [
+        "클라우드 오디오",
+        "518억 원",
+        "+14.6%",
+        "24.1%"
+       ]
+      },
+      {
+       "cells": [
+        "스피커",
+        "379억 원",
+        "+34.9%",
+        "11.8%"
+       ]
+      },
+      {
+       "cells": [
+        "헤드폰",
+        "201억 원",
+        "+1.5%",
+        "9.2%"
+       ]
+      },
+      {
+       "cells": [
+        "라이선스",
+        "96억 원",
+        "+4.3%",
+        "61.0%"
+       ]
+      },
+      {
+       "fill": "#F8FAFC",
+       "cells": [
+        {
+         "text": "합계",
+         "weight": 700
+        },
+        {
+         "text": "1,284억 원",
+         "weight": 700
+        },
+        {
+         "text": "+16.7%",
+         "weight": 700
+        },
+        {
+         "text": "16.5%",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "style": "small",
+     "text": "영업이익률은 부문별 직접비와 배분한 공통비를 뺀 값입니다. 라이선스 이익률이 높은 것은 원가가 거의 없는 특허 사용료이기 때문입니다."
+    }
+   ],
+   "id": "table"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "신제품"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "Aero 스마트 스피커"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 32,
+     "grow": 1,
+     "children": [
+      {
+       "type": "image",
+       "id": "aero-photo",
+       "src": "assets/speaker.png",
+       "fit": "contain",
+       "width": 360,
+       "height": 270,
+       "alt": "Aero 스마트 스피커 제품 사진",
+       "shrink": 0
+      },
+      {
+       "type": "box",
+       "grow": 1,
+       "basis": 0,
+       "gap": 14,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "360° 사운드와 음성 비서를 한 몸에",
+         "size": 20,
+         "lineHeight": 28,
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "• 출시 8주 판매 12만 대, 목표의 140%\n• 평균 판매가 29만 9천 원, 매출 총이익률 38%\n• 앱 평점 4.7점(리뷰 8,900건)\n• 유럽 3개국 판매 시작, 10월 일본 출시"
+        },
+        {
+         "type": "box",
+         "fill": "#EEF2FF",
+         "radius": 10,
+         "padding": 14,
+         "children": [
+          {
+           "type": "text",
+           "style": "body",
+           "text": "다음 목표: 연말까지 누적 40만 대",
+           "weight": 700,
+           "color": "#3730A3"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "product"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "4분기 계획"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "다음 분기에 할 일"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 20,
+     "children": [
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "1. Aero 공급 확대",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "베트남 2공장 가동으로 월 생산을 6만 대에서 9만 대로 늘립니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      },
+      {
+       "type": "line",
+       "orientation": "vertical",
+       "stroke": {
+        "width": 1,
+        "color": "#E5E7EB"
+       }
+      },
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "2. 클라우드 요금제 개편",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "기업용 요금제를 세 단계로 나누고 연간 계약 할인을 도입합니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      },
+      {
+       "type": "line",
+       "orientation": "vertical",
+       "stroke": {
+        "width": 1,
+        "color": "#E5E7EB"
+       }
+      },
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "3. 일본 시장 진출",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "10월 도쿄 사무소를 열고 가전 유통 2곳과 판매 계약을 맺습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "id": "q4-target",
+     "chartType": "bar",
+     "font": "Pretendard",
+     "labelSize": 11,
+     "height": 170,
+     "legend": "none",
+     "gapWidth": 120,
+     "categories": [
+      "3분기 실적",
+      "4분기 목표"
+     ],
+     "series": [
+      {
+       "name": "매출(억 원)",
+       "values": [
+        1284,
+        1450
+       ],
+       "color": "#4F46E5"
+      }
+     ]
+    }
+   ],
+   "id": "plan"
+  },
+  {
+   "id": "cover-2",
+   "background": "#1C2454",
+   "children": [
+    {
+     "type": "image",
+     "id": "cover-photo-2",
+     "src": "assets/skyline.jpg",
+     "fit": "cover",
+     "position": "absolute",
+     "inset": {
+      "left": 0,
+      "top": 240
+     },
+     "width": 960,
+     "height": 300,
+     "alt": "해 질 녘 도시 풍경"
+    },
+    {
+     "type": "box",
+     "id": "cover-text-2",
+     "position": "absolute",
+     "inset": {
+      "left": 64,
+      "top": 48
+     },
+     "width": 620,
+     "gap": 14,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "NURI AUDIO · 2025년 3분기",
+       "color": "#A5B4FC"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "3분기 경영 실적 보고",
+       "size": 44,
+       "lineHeight": 56,
+       "color": "#FFFFFF"
+      },
+      {
+       "type": "text",
+       "style": "body",
+       "text": "클라우드 오디오와 Aero 스피커가 이끈 분기, 매출 1,284억 원",
+       "size": 20,
+       "lineHeight": 30,
+       "color": "#E0E7FF"
+      },
+      {
+       "type": "text",
+       "style": "small",
+       "text": "2025년 10월 14일 · 재무전략실",
+       "color": "#C7D2FE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "요약"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "숫자로 본 3분기"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "display": "grid",
+     "columns": [
+      "1fr",
+      "1fr",
+      "1fr",
+      "1fr"
+     ],
+     "gap": 16,
+     "children": [
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "매출"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1,284억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "전년 대비 +18.2%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "212억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익률 16.5%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "신규 기업 고객"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "3,450곳"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "2분기보다 +410곳",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "반품률"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1.8%"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "목표 2.0% 이내",
+         "color": "#2563EB",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "orientation": "horizontal",
+     "stroke": {
+      "width": 1,
+      "color": "#E5E7EB"
+     }
+    },
+    {
+     "type": "text",
+     "style": "body",
+     "text": "클라우드 구독 매출이 처음으로 전체의 40%를 넘었습니다. Aero 스피커는 출시 8주 만에 12만 대가 팔렸고, 유럽 판매가 예상보다 빠르게 늘었습니다."
+    }
+   ],
+   "id": "summary-2"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "매출 추이"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "월별 매출 (억 원)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 24,
+     "grow": 1,
+     "children": [
+      {
+       "type": "chart",
+       "id": "trend-chart-2",
+       "chartType": "line",
+       "font": "Pretendard",
+       "labelSize": 12,
+       "grow": 1,
+       "basis": 0,
+       "legend": "right",
+       "lineWidth": 2.5,
+       "categories": [
+        "1월",
+        "2월",
+        "3월",
+        "4월",
+        "5월",
+        "6월",
+        "7월",
+        "8월",
+        "9월"
+       ],
+       "series": [
+        {
+         "name": "2025년",
+         "values": [
+          118,
+          124,
+          131,
+          129,
+          137,
+          142,
+          151,
+          163,
+          171
+         ],
+         "color": "#4F46E5"
+        },
+        {
+         "name": "2024년",
+         "values": [
+          102,
+          104,
+          109,
+          111,
+          115,
+          118,
+          124,
+          128,
+          133
+         ],
+         "color": "#94A3B8"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 240,
+       "gap": 12,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "9월 매출 171억 원",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "• 8월부터 Aero 출고가 늘며 월 매출이 두 달 연속 10억 원 이상 올랐습니다.\n• 2024년 같은 달보다 28.6% 많습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "trend-2"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "부문별 실적"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "부문별 분기 매출 (억 원)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 24,
+     "grow": 1,
+     "children": [
+      {
+       "type": "chart",
+       "id": "segment-chart-2",
+       "chartType": "bar",
+       "font": "Pretendard",
+       "labelSize": 12,
+       "grow": 1,
+       "basis": 0,
+       "legend": "bottom",
+       "gapWidth": 60,
+       "categories": [
+        "클라우드",
+        "스피커",
+        "헤드폰",
+        "라이선스"
+       ],
+       "series": [
+        {
+         "name": "2분기",
+         "values": [
+          452,
+          281,
+          198,
+          92
+         ],
+         "color": "#A5B4FC"
+        },
+        {
+         "name": "3분기",
+         "values": [
+          518,
+          379,
+          201,
+          96
+         ],
+         "color": "#4F46E5"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 250,
+       "gap": 10,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "스피커 +34.9%",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "Aero 출시로 스피커 부문이 가장 크게 늘었습니다. 헤드폰은 신제품 공백으로 제자리였습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "segments-2"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "부문 표"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "부문별 매출과 수익성"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "segment-table-2",
+     "textStyle": "cell",
+     "columns": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "headerRows": 1,
+     "headerFill": "#EEF2FF",
+     "border": {
+      "width": 0.75,
+      "color": "#CBD5E1"
+     },
+     "cellPadding": {
+      "top": 8,
+      "right": 12,
+      "bottom": 8,
+      "left": 12
+     },
+     "rows": [
+      {
+       "cells": [
+        "부문",
+        "3분기 매출",
+        "전 분기 대비",
+        "영업이익률"
+       ]
+      },
+      {
+       "cells": [
+        "클라우드 오디오",
+        "518억 원",
+        "+14.6%",
+        "24.1%"
+       ]
+      },
+      {
+       "cells": [
+        "스피커",
+        "379억 원",
+        "+34.9%",
+        "11.8%"
+       ]
+      },
+      {
+       "cells": [
+        "헤드폰",
+        "201억 원",
+        "+1.5%",
+        "9.2%"
+       ]
+      },
+      {
+       "cells": [
+        "라이선스",
+        "96억 원",
+        "+4.3%",
+        "61.0%"
+       ]
+      },
+      {
+       "fill": "#F8FAFC",
+       "cells": [
+        {
+         "text": "합계",
+         "weight": 700
+        },
+        {
+         "text": "1,284억 원",
+         "weight": 700
+        },
+        {
+         "text": "+16.7%",
+         "weight": 700
+        },
+        {
+         "text": "16.5%",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "style": "small",
+     "text": "영업이익률은 부문별 직접비와 배분한 공통비를 뺀 값입니다. 라이선스 이익률이 높은 것은 원가가 거의 없는 특허 사용료이기 때문입니다."
+    }
+   ],
+   "id": "table-2"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "신제품"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "Aero 스마트 스피커"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 32,
+     "grow": 1,
+     "children": [
+      {
+       "type": "image",
+       "id": "aero-photo-2",
+       "src": "assets/speaker.png",
+       "fit": "contain",
+       "width": 360,
+       "height": 270,
+       "alt": "Aero 스마트 스피커 제품 사진",
+       "shrink": 0
+      },
+      {
+       "type": "box",
+       "grow": 1,
+       "basis": 0,
+       "gap": 14,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "360° 사운드와 음성 비서를 한 몸에",
+         "size": 20,
+         "lineHeight": 28,
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "• 출시 8주 판매 12만 대, 목표의 140%\n• 평균 판매가 29만 9천 원, 매출 총이익률 38%\n• 앱 평점 4.7점(리뷰 8,900건)\n• 유럽 3개국 판매 시작, 10월 일본 출시"
+        },
+        {
+         "type": "box",
+         "fill": "#EEF2FF",
+         "radius": 10,
+         "padding": 14,
+         "children": [
+          {
+           "type": "text",
+           "style": "body",
+           "text": "다음 목표: 연말까지 누적 40만 대",
+           "weight": 700,
+           "color": "#3730A3"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "product-2"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "4분기 계획"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "다음 분기에 할 일"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 20,
+     "children": [
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "1. Aero 공급 확대",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "베트남 2공장 가동으로 월 생산을 6만 대에서 9만 대로 늘립니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      },
+      {
+       "type": "line",
+       "orientation": "vertical",
+       "stroke": {
+        "width": 1,
+        "color": "#E5E7EB"
+       }
+      },
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "2. 클라우드 요금제 개편",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "기업용 요금제를 세 단계로 나누고 연간 계약 할인을 도입합니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      },
+      {
+       "type": "line",
+       "orientation": "vertical",
+       "stroke": {
+        "width": 1,
+        "color": "#E5E7EB"
+       }
+      },
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "3. 일본 시장 진출",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "10월 도쿄 사무소를 열고 가전 유통 2곳과 판매 계약을 맺습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "id": "q4-target-2",
+     "chartType": "bar",
+     "font": "Pretendard",
+     "labelSize": 11,
+     "height": 170,
+     "legend": "none",
+     "gapWidth": 120,
+     "categories": [
+      "3분기 실적",
+      "4분기 목표"
+     ],
+     "series": [
+      {
+       "name": "매출(억 원)",
+       "values": [
+        1284,
+        1450
+       ],
+       "color": "#4F46E5"
+      }
+     ]
+    }
+   ],
+   "id": "plan-2"
+  },
+  {
+   "id": "cover-3",
+   "background": "#1C2454",
+   "children": [
+    {
+     "type": "image",
+     "id": "cover-photo-3",
+     "src": "assets/skyline.jpg",
+     "fit": "cover",
+     "position": "absolute",
+     "inset": {
+      "left": 0,
+      "top": 240
+     },
+     "width": 960,
+     "height": 300,
+     "alt": "해 질 녘 도시 풍경"
+    },
+    {
+     "type": "box",
+     "id": "cover-text-3",
+     "position": "absolute",
+     "inset": {
+      "left": 64,
+      "top": 48
+     },
+     "width": 620,
+     "gap": 14,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "NURI AUDIO · 2025년 3분기",
+       "color": "#A5B4FC"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "3분기 경영 실적 보고",
+       "size": 44,
+       "lineHeight": 56,
+       "color": "#FFFFFF"
+      },
+      {
+       "type": "text",
+       "style": "body",
+       "text": "클라우드 오디오와 Aero 스피커가 이끈 분기, 매출 1,284억 원",
+       "size": 20,
+       "lineHeight": 30,
+       "color": "#E0E7FF"
+      },
+      {
+       "type": "text",
+       "style": "small",
+       "text": "2025년 10월 14일 · 재무전략실",
+       "color": "#C7D2FE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "요약"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "숫자로 본 3분기"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "display": "grid",
+     "columns": [
+      "1fr",
+      "1fr",
+      "1fr",
+      "1fr"
+     ],
+     "gap": 16,
+     "children": [
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "매출"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1,284억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "전년 대비 +18.2%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "212억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익률 16.5%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "신규 기업 고객"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "3,450곳"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "2분기보다 +410곳",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "반품률"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1.8%"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "목표 2.0% 이내",
+         "color": "#2563EB",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "orientation": "horizontal",
+     "stroke": {
+      "width": 1,
+      "color": "#E5E7EB"
+     }
+    },
+    {
+     "type": "text",
+     "style": "body",
+     "text": "클라우드 구독 매출이 처음으로 전체의 40%를 넘었습니다. Aero 스피커는 출시 8주 만에 12만 대가 팔렸고, 유럽 판매가 예상보다 빠르게 늘었습니다."
+    }
+   ],
+   "id": "summary-3"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "매출 추이"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "월별 매출 (억 원)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 24,
+     "grow": 1,
+     "children": [
+      {
+       "type": "chart",
+       "id": "trend-chart-3",
+       "chartType": "line",
+       "font": "Pretendard",
+       "labelSize": 12,
+       "grow": 1,
+       "basis": 0,
+       "legend": "right",
+       "lineWidth": 2.5,
+       "categories": [
+        "1월",
+        "2월",
+        "3월",
+        "4월",
+        "5월",
+        "6월",
+        "7월",
+        "8월",
+        "9월"
+       ],
+       "series": [
+        {
+         "name": "2025년",
+         "values": [
+          118,
+          124,
+          131,
+          129,
+          137,
+          142,
+          151,
+          163,
+          171
+         ],
+         "color": "#4F46E5"
+        },
+        {
+         "name": "2024년",
+         "values": [
+          102,
+          104,
+          109,
+          111,
+          115,
+          118,
+          124,
+          128,
+          133
+         ],
+         "color": "#94A3B8"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 240,
+       "gap": 12,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "9월 매출 171억 원",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "• 8월부터 Aero 출고가 늘며 월 매출이 두 달 연속 10억 원 이상 올랐습니다.\n• 2024년 같은 달보다 28.6% 많습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "trend-3"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "부문별 실적"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "부문별 분기 매출 (억 원)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 24,
+     "grow": 1,
+     "children": [
+      {
+       "type": "chart",
+       "id": "segment-chart-3",
+       "chartType": "bar",
+       "font": "Pretendard",
+       "labelSize": 12,
+       "grow": 1,
+       "basis": 0,
+       "legend": "bottom",
+       "gapWidth": 60,
+       "categories": [
+        "클라우드",
+        "스피커",
+        "헤드폰",
+        "라이선스"
+       ],
+       "series": [
+        {
+         "name": "2분기",
+         "values": [
+          452,
+          281,
+          198,
+          92
+         ],
+         "color": "#A5B4FC"
+        },
+        {
+         "name": "3분기",
+         "values": [
+          518,
+          379,
+          201,
+          96
+         ],
+         "color": "#4F46E5"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 250,
+       "gap": 10,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "스피커 +34.9%",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "Aero 출시로 스피커 부문이 가장 크게 늘었습니다. 헤드폰은 신제품 공백으로 제자리였습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "segments-3"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "부문 표"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "부문별 매출과 수익성"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "segment-table-3",
+     "textStyle": "cell",
+     "columns": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "headerRows": 1,
+     "headerFill": "#EEF2FF",
+     "border": {
+      "width": 0.75,
+      "color": "#CBD5E1"
+     },
+     "cellPadding": {
+      "top": 8,
+      "right": 12,
+      "bottom": 8,
+      "left": 12
+     },
+     "rows": [
+      {
+       "cells": [
+        "부문",
+        "3분기 매출",
+        "전 분기 대비",
+        "영업이익률"
+       ]
+      },
+      {
+       "cells": [
+        "클라우드 오디오",
+        "518억 원",
+        "+14.6%",
+        "24.1%"
+       ]
+      },
+      {
+       "cells": [
+        "스피커",
+        "379억 원",
+        "+34.9%",
+        "11.8%"
+       ]
+      },
+      {
+       "cells": [
+        "헤드폰",
+        "201억 원",
+        "+1.5%",
+        "9.2%"
+       ]
+      },
+      {
+       "cells": [
+        "라이선스",
+        "96억 원",
+        "+4.3%",
+        "61.0%"
+       ]
+      },
+      {
+       "fill": "#F8FAFC",
+       "cells": [
+        {
+         "text": "합계",
+         "weight": 700
+        },
+        {
+         "text": "1,284억 원",
+         "weight": 700
+        },
+        {
+         "text": "+16.7%",
+         "weight": 700
+        },
+        {
+         "text": "16.5%",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "style": "small",
+     "text": "영업이익률은 부문별 직접비와 배분한 공통비를 뺀 값입니다. 라이선스 이익률이 높은 것은 원가가 거의 없는 특허 사용료이기 때문입니다."
+    }
+   ],
+   "id": "table-3"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "신제품"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "Aero 스마트 스피커"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 32,
+     "grow": 1,
+     "children": [
+      {
+       "type": "image",
+       "id": "aero-photo-3",
+       "src": "assets/speaker.png",
+       "fit": "contain",
+       "width": 360,
+       "height": 270,
+       "alt": "Aero 스마트 스피커 제품 사진",
+       "shrink": 0
+      },
+      {
+       "type": "box",
+       "grow": 1,
+       "basis": 0,
+       "gap": 14,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "360° 사운드와 음성 비서를 한 몸에",
+         "size": 20,
+         "lineHeight": 28,
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "• 출시 8주 판매 12만 대, 목표의 140%\n• 평균 판매가 29만 9천 원, 매출 총이익률 38%\n• 앱 평점 4.7점(리뷰 8,900건)\n• 유럽 3개국 판매 시작, 10월 일본 출시"
+        },
+        {
+         "type": "box",
+         "fill": "#EEF2FF",
+         "radius": 10,
+         "padding": 14,
+         "children": [
+          {
+           "type": "text",
+           "style": "body",
+           "text": "다음 목표: 연말까지 누적 40만 대",
+           "weight": 700,
+           "color": "#3730A3"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "product-3"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "4분기 계획"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "다음 분기에 할 일"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 20,
+     "children": [
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "1. Aero 공급 확대",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "베트남 2공장 가동으로 월 생산을 6만 대에서 9만 대로 늘립니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      },
+      {
+       "type": "line",
+       "orientation": "vertical",
+       "stroke": {
+        "width": 1,
+        "color": "#E5E7EB"
+       }
+      },
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "2. 클라우드 요금제 개편",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "기업용 요금제를 세 단계로 나누고 연간 계약 할인을 도입합니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      },
+      {
+       "type": "line",
+       "orientation": "vertical",
+       "stroke": {
+        "width": 1,
+        "color": "#E5E7EB"
+       }
+      },
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "3. 일본 시장 진출",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "10월 도쿄 사무소를 열고 가전 유통 2곳과 판매 계약을 맺습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "id": "q4-target-3",
+     "chartType": "bar",
+     "font": "Pretendard",
+     "labelSize": 11,
+     "height": 170,
+     "legend": "none",
+     "gapWidth": 120,
+     "categories": [
+      "3분기 실적",
+      "4분기 목표"
+     ],
+     "series": [
+      {
+       "name": "매출(억 원)",
+       "values": [
+        1284,
+        1450
+       ],
+       "color": "#4F46E5"
+      }
+     ]
+    }
+   ],
+   "id": "plan-3"
+  },
+  {
+   "id": "cover-4",
+   "background": "#1C2454",
+   "children": [
+    {
+     "type": "image",
+     "id": "cover-photo-4",
+     "src": "assets/skyline.jpg",
+     "fit": "cover",
+     "position": "absolute",
+     "inset": {
+      "left": 0,
+      "top": 240
+     },
+     "width": 960,
+     "height": 300,
+     "alt": "해 질 녘 도시 풍경"
+    },
+    {
+     "type": "box",
+     "id": "cover-text-4",
+     "position": "absolute",
+     "inset": {
+      "left": 64,
+      "top": 48
+     },
+     "width": 620,
+     "gap": 14,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "NURI AUDIO · 2025년 3분기",
+       "color": "#A5B4FC"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "3분기 경영 실적 보고",
+       "size": 44,
+       "lineHeight": 56,
+       "color": "#FFFFFF"
+      },
+      {
+       "type": "text",
+       "style": "body",
+       "text": "클라우드 오디오와 Aero 스피커가 이끈 분기, 매출 1,284억 원",
+       "size": 20,
+       "lineHeight": 30,
+       "color": "#E0E7FF"
+      },
+      {
+       "type": "text",
+       "style": "small",
+       "text": "2025년 10월 14일 · 재무전략실",
+       "color": "#C7D2FE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "요약"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "숫자로 본 3분기"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "display": "grid",
+     "columns": [
+      "1fr",
+      "1fr",
+      "1fr",
+      "1fr"
+     ],
+     "gap": 16,
+     "children": [
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "매출"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1,284억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "전년 대비 +18.2%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "212억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익률 16.5%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "신규 기업 고객"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "3,450곳"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "2분기보다 +410곳",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "반품률"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1.8%"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "목표 2.0% 이내",
+         "color": "#2563EB",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "orientation": "horizontal",
+     "stroke": {
+      "width": 1,
+      "color": "#E5E7EB"
+     }
+    },
+    {
+     "type": "text",
+     "style": "body",
+     "text": "클라우드 구독 매출이 처음으로 전체의 40%를 넘었습니다. Aero 스피커는 출시 8주 만에 12만 대가 팔렸고, 유럽 판매가 예상보다 빠르게 늘었습니다."
+    }
+   ],
+   "id": "summary-4"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "매출 추이"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "월별 매출 (억 원)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 24,
+     "grow": 1,
+     "children": [
+      {
+       "type": "chart",
+       "id": "trend-chart-4",
+       "chartType": "line",
+       "font": "Pretendard",
+       "labelSize": 12,
+       "grow": 1,
+       "basis": 0,
+       "legend": "right",
+       "lineWidth": 2.5,
+       "categories": [
+        "1월",
+        "2월",
+        "3월",
+        "4월",
+        "5월",
+        "6월",
+        "7월",
+        "8월",
+        "9월"
+       ],
+       "series": [
+        {
+         "name": "2025년",
+         "values": [
+          118,
+          124,
+          131,
+          129,
+          137,
+          142,
+          151,
+          163,
+          171
+         ],
+         "color": "#4F46E5"
+        },
+        {
+         "name": "2024년",
+         "values": [
+          102,
+          104,
+          109,
+          111,
+          115,
+          118,
+          124,
+          128,
+          133
+         ],
+         "color": "#94A3B8"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 240,
+       "gap": 12,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "9월 매출 171억 원",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "• 8월부터 Aero 출고가 늘며 월 매출이 두 달 연속 10억 원 이상 올랐습니다.\n• 2024년 같은 달보다 28.6% 많습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "trend-4"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "부문별 실적"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "부문별 분기 매출 (억 원)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 24,
+     "grow": 1,
+     "children": [
+      {
+       "type": "chart",
+       "id": "segment-chart-4",
+       "chartType": "bar",
+       "font": "Pretendard",
+       "labelSize": 12,
+       "grow": 1,
+       "basis": 0,
+       "legend": "bottom",
+       "gapWidth": 60,
+       "categories": [
+        "클라우드",
+        "스피커",
+        "헤드폰",
+        "라이선스"
+       ],
+       "series": [
+        {
+         "name": "2분기",
+         "values": [
+          452,
+          281,
+          198,
+          92
+         ],
+         "color": "#A5B4FC"
+        },
+        {
+         "name": "3분기",
+         "values": [
+          518,
+          379,
+          201,
+          96
+         ],
+         "color": "#4F46E5"
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "width": 250,
+       "gap": 10,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "스피커 +34.9%",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "Aero 출시로 스피커 부문이 가장 크게 늘었습니다. 헤드폰은 신제품 공백으로 제자리였습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "segments-4"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "부문 표"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "부문별 매출과 수익성"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "id": "segment-table-4",
+     "textStyle": "cell",
+     "columns": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "headerRows": 1,
+     "headerFill": "#EEF2FF",
+     "border": {
+      "width": 0.75,
+      "color": "#CBD5E1"
+     },
+     "cellPadding": {
+      "top": 8,
+      "right": 12,
+      "bottom": 8,
+      "left": 12
+     },
+     "rows": [
+      {
+       "cells": [
+        "부문",
+        "3분기 매출",
+        "전 분기 대비",
+        "영업이익률"
+       ]
+      },
+      {
+       "cells": [
+        "클라우드 오디오",
+        "518억 원",
+        "+14.6%",
+        "24.1%"
+       ]
+      },
+      {
+       "cells": [
+        "스피커",
+        "379억 원",
+        "+34.9%",
+        "11.8%"
+       ]
+      },
+      {
+       "cells": [
+        "헤드폰",
+        "201억 원",
+        "+1.5%",
+        "9.2%"
+       ]
+      },
+      {
+       "cells": [
+        "라이선스",
+        "96억 원",
+        "+4.3%",
+        "61.0%"
+       ]
+      },
+      {
+       "fill": "#F8FAFC",
+       "cells": [
+        {
+         "text": "합계",
+         "weight": 700
+        },
+        {
+         "text": "1,284억 원",
+         "weight": 700
+        },
+        {
+         "text": "+16.7%",
+         "weight": 700
+        },
+        {
+         "text": "16.5%",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "style": "small",
+     "text": "영업이익률은 부문별 직접비와 배분한 공통비를 뺀 값입니다. 라이선스 이익률이 높은 것은 원가가 거의 없는 특허 사용료이기 때문입니다."
+    }
+   ],
+   "id": "table-4"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "신제품"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "Aero 스마트 스피커"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 32,
+     "grow": 1,
+     "children": [
+      {
+       "type": "image",
+       "id": "aero-photo-4",
+       "src": "assets/speaker.png",
+       "fit": "contain",
+       "width": 360,
+       "height": 270,
+       "alt": "Aero 스마트 스피커 제품 사진",
+       "shrink": 0
+      },
+      {
+       "type": "box",
+       "grow": 1,
+       "basis": 0,
+       "gap": 14,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "360° 사운드와 음성 비서를 한 몸에",
+         "size": 20,
+         "lineHeight": 28,
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "• 출시 8주 판매 12만 대, 목표의 140%\n• 평균 판매가 29만 9천 원, 매출 총이익률 38%\n• 앱 평점 4.7점(리뷰 8,900건)\n• 유럽 3개국 판매 시작, 10월 일본 출시"
+        },
+        {
+         "type": "box",
+         "fill": "#EEF2FF",
+         "radius": 10,
+         "padding": 14,
+         "children": [
+          {
+           "type": "text",
+           "style": "body",
+           "text": "다음 목표: 연말까지 누적 40만 대",
+           "weight": 700,
+           "color": "#3730A3"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "id": "product-4"
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "4분기 계획"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "다음 분기에 할 일"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "direction": "row",
+     "gap": 20,
+     "children": [
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "1. Aero 공급 확대",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "베트남 2공장 가동으로 월 생산을 6만 대에서 9만 대로 늘립니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      },
+      {
+       "type": "line",
+       "orientation": "vertical",
+       "stroke": {
+        "width": 1,
+        "color": "#E5E7EB"
+       }
+      },
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "2. 클라우드 요금제 개편",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "기업용 요금제를 세 단계로 나누고 연간 계약 할인을 도입합니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      },
+      {
+       "type": "line",
+       "orientation": "vertical",
+       "stroke": {
+        "width": 1,
+        "color": "#E5E7EB"
+       }
+      },
+      {
+       "type": "box",
+       "gap": 8,
+       "grow": 1,
+       "basis": 0,
+       "children": [
+        {
+         "type": "text",
+         "style": "body",
+         "text": "3. 일본 시장 진출",
+         "weight": 700,
+         "color": "#111827"
+        },
+        {
+         "type": "text",
+         "style": "body",
+         "text": "10월 도쿄 사무소를 열고 가전 유통 2곳과 판매 계약을 맺습니다.",
+         "size": 14,
+         "lineHeight": 21
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "chart",
+     "id": "q4-target-4",
+     "chartType": "bar",
+     "font": "Pretendard",
+     "labelSize": 11,
+     "height": 170,
+     "legend": "none",
+     "gapWidth": 120,
+     "categories": [
+      "3분기 실적",
+      "4분기 목표"
+     ],
+     "series": [
+      {
+       "name": "매출(억 원)",
+       "values": [
+        1284,
+        1450
+       ],
+       "color": "#4F46E5"
+      }
+     ]
+    }
+   ],
+   "id": "plan-4"
+  },
+  {
+   "id": "cover-5",
+   "background": "#1C2454",
+   "children": [
+    {
+     "type": "image",
+     "id": "cover-photo-5",
+     "src": "assets/skyline.jpg",
+     "fit": "cover",
+     "position": "absolute",
+     "inset": {
+      "left": 0,
+      "top": 240
+     },
+     "width": 960,
+     "height": 300,
+     "alt": "해 질 녘 도시 풍경"
+    },
+    {
+     "type": "box",
+     "id": "cover-text-5",
+     "position": "absolute",
+     "inset": {
+      "left": 64,
+      "top": 48
+     },
+     "width": 620,
+     "gap": 14,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "NURI AUDIO · 2025년 3분기",
+       "color": "#A5B4FC"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "3분기 경영 실적 보고",
+       "size": 44,
+       "lineHeight": 56,
+       "color": "#FFFFFF"
+      },
+      {
+       "type": "text",
+       "style": "body",
+       "text": "클라우드 오디오와 Aero 스피커가 이끈 분기, 매출 1,284억 원",
+       "size": 20,
+       "lineHeight": 30,
+       "color": "#E0E7FF"
+      },
+      {
+       "type": "text",
+       "style": "small",
+       "text": "2025년 10월 14일 · 재무전략실",
+       "color": "#C7D2FE"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "padding": {
+    "top": 44,
+    "right": 56,
+    "bottom": 40,
+    "left": 56
+   },
+   "gap": 24,
+   "children": [
+    {
+     "type": "box",
+     "gap": 6,
+     "children": [
+      {
+       "type": "text",
+       "style": "kicker",
+       "text": "요약"
+      },
+      {
+       "type": "text",
+       "style": "h1",
+       "text": "숫자로 본 3분기"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "display": "grid",
+     "columns": [
+      "1fr",
+      "1fr",
+      "1fr",
+      "1fr"
+     ],
+     "gap": 16,
+     "children": [
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "매출"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1,284억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "전년 대비 +18.2%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "212억"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "영업이익률 16.5%",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "신규 기업 고객"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "3,450곳"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "2분기보다 +410곳",
+         "color": "#059669",
+         "weight": 700
+        }
+       ]
+      },
+      {
+       "type": "box",
+       "fill": "#F8FAFC",
+       "border": {
+        "width": 1,
+        "color": "#E2E8F0"
+       },
+       "radius": 12,
+       "padding": 18,
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "style": "small",
+         "text": "반품률"
+        },
+        {
+         "type": "text",
+         "style": "kpi",
+         "text": "1.8%"
+        },
+        {
+         "type": "text",
+         "style": "small",
+         "text": "목표 2.0% 이내",
+         "color": "#2563EB",
+         "weight": 700
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "line",
+     "orientation": "horizontal",
+     "stroke": {
+      "width": 1,
+      "color": "#E5E7EB"
+     }
+    },
+    {
+     "type": "text",
+     "style": "body",
+     "text": "클라우드 구독 매출이 처음으로 전체의 40%를 넘었습니다. Aero 스피커는 출시 8주 만에 12만 대가 팔렸고, 유럽 판매가 예상보다 빠르게 늘었습니다."
+    }
+   ],
+   "id": "summary-5"
+  }
+ ]
+}

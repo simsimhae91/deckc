@@ -1,0 +1,9 @@
+{
+  "keyword": "required",
+  "location": {
+    "column": 3,
+    "line": 4
+  },
+  "path": "/fonts/0",
+  "schemaPath": "/properties/fonts/items/$ref/required"
+}

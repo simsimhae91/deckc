@@ -1,0 +1,9 @@
+{
+  "keyword": "unevaluatedProperties",
+  "location": {
+    "column": 5,
+    "line": 32
+  },
+  "path": "/slides/0/children/0",
+  "schemaPath": "/properties/slides/items/$ref/allOf/0/$ref/properties/children/items/$ref/allOf/1/then/$ref/unevaluatedProperties"
+}

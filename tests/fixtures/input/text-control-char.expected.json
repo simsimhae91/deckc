@@ -1,0 +1,26 @@
+{
+  "deck": "text-control-char.json",
+  "deckc": "{version}",
+  "diagnostics": [
+    {
+      "details": {
+        "file": null,
+        "keyword": null,
+        "location": null,
+        "schemaPath": null
+      },
+      "element": "s1/0",
+      "frame": null,
+      "kind": "input",
+      "message": "character U+0009 is not allowed in this string",
+      "path": "/slides/0/children/0/text",
+      "rule": "text-control-char",
+      "severity": "error",
+      "slide": 1
+    }
+  ],
+  "errors": 1,
+  "ok": false,
+  "version": 1,
+  "warnings": 0
+}

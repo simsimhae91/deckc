@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- Maps the remote schema locations imported by opc-coreProperties.xsd and the Dublin Core
+     schemas to the local copies in dc/, so xmllint with no network validates offline. -->
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <rewriteSystem systemIdStartString="http://dublincore.org/schemas/xmls/qdc/2003/04/02/" rewritePrefix="dc/"/>
+  <rewriteURI uriStartString="http://dublincore.org/schemas/xmls/qdc/2003/04/02/" rewritePrefix="dc/"/>
+  <system systemId="http://www.w3.org/2001/03/xml.xsd" uri="dc/xml.xsd"/>
+  <uri name="http://www.w3.org/2001/03/xml.xsd" uri="dc/xml.xsd"/>
+  <system systemId="http://www.w3.org/2001/xml.xsd" uri="dc/xml.xsd"/>
+  <uri name="http://www.w3.org/2001/xml.xsd" uri="dc/xml.xsd"/>
+</catalog>

@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "fonts": [
+  {
+   "family": "Pretendard",
+   "weight": 400,
+   "file": "fonts/Pretendard-Regular.otf"
+  },
+  {
+   "family": "Pretendard",
+   "weight": 700,
+   "file": "fonts/Pretendard-Bold.otf"
+  }
+ ],
+ "textStyles": {
+  "body": {
+   "font": "Pretendard",
+   "size": 16
+  },
+  "title": {
+   "font": "Pretendard",
+   "size": 32,
+   "weight": 700
+  }
+ },
+ "slides": [
+  {
+   "padding": 40,
+   "gap": 16,
+   "children": [
+    {
+     "type": "chart",
+     "chartType": "bar",
+     "font": "Pretendard",
+     "width": 200,
+     "height": 200,
+     "categories": [
+      "클라우드",
+      "모바일",
+      "광고"
+     ],
+     "series": [
+      {
+       "name": "매출",
+       "values": [
+        92,
+        110,
+        128
+       ]
+      }
+     ],
+     "legend": "none"
+    }
+   ]
+  }
+ ]
+}

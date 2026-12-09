@@ -126,12 +126,15 @@ fn write_err(path: &Path, e: std::io::Error) -> WriteError {
 /// touched). The file is opened here rather than by `tempfile`, whose errors carry the random
 /// temp path, so a failure reports the plain OS error.
 fn temp_with(dir: &Path, bytes: &[u8]) -> Result<tempfile::NamedTempFile, WriteError> {
-    use std::os::unix::fs::OpenOptionsExt;
     let mut os_error = None;
     let mut t = tempfile::Builder::new()
         .make_in(dir, |p| {
+            let mut o = std::fs::OpenOptions::new();
+            o.write(true).create_new(true);
             // 0666 before umask, like a file made with File::create
-            let r = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o666).open(p);
+            #[cfg(unix)]
+            std::os::unix::fs::OpenOptionsExt::mode(&mut o, 0o666);
+            let r = o.open(p);
             if let Err(e) = &r {
                 os_error = e.raw_os_error().map(std::io::Error::from_raw_os_error);
             }

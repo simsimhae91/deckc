@@ -199,8 +199,18 @@ fn semantic(deck: Deck, parsed: &Parsed, base: PathBuf) -> Result<Input, Vec<Dia
         if let Some(c) = bad_char(&f.family, Strs::Plain) {
             cx.push("text-control-char", format!("/fonts/{i}/family"), format!("character {} is not allowed in this string", codepoint(c)), None);
         }
-        let file = normalize(&base, &f.file);
-        let data = std::fs::read(base.join(&f.file));
+        let Some(rel) = &f.file else {
+            match fonts::builtin(&f.family, f.weight) {
+                Some(data) => loaded.push((f.family.clone(), f.weight, data.to_vec())),
+                None => {
+                    let list = fonts::BUILTIN.iter().map(|(f, w, _)| format!("\"{f}\" {w}")).collect::<Vec<_>>().join(", ");
+                    cx.push("font-unreadable", format!("/fonts/{i}"), format!("font \"{}\" weight {} has no file and is not built in (built-in: {list})", f.family, f.weight), None);
+                }
+            }
+            continue;
+        };
+        let file = normalize(&base, rel);
+        let data = std::fs::read(base.join(rel));
         if let Some(reason) = fonts::unreadable_reason(&data) {
             cx.push("font-unreadable", format!("/fonts/{i}/file"), format!("cannot load font file {}: {reason}", file.display()), Some(&file));
             continue;

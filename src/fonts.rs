@@ -1,9 +1,21 @@
 //! Deck fonts: file checks (spec/ir.md 2) and the font system used for measuring and drawing
-//! (spec/text.md 3). Only the deck's font files are loaded; system fonts never are.
+//! (spec/text.md 3). Only the faces the deck declares are loaded (from its files, or the copies
+//! built into deckc); system fonts never are.
 
 use cosmic_text::{FontSystem, fontdb};
 use std::collections::HashMap;
 use std::sync::Arc;
+
+/// Faces compiled into the binary, used by a font declaration without `file`: (family, weight,
+/// bytes). Pretendard 1.3.9, SIL Open Font License 1.1 (fonts/OFL.txt).
+pub static BUILTIN: [(&str, i64, &[u8]); 2] = [
+    ("Pretendard", 400, include_bytes!("../fonts/Pretendard-Regular.otf")),
+    ("Pretendard", 700, include_bytes!("../fonts/Pretendard-Bold.otf")),
+];
+
+pub fn builtin(family: &str, weight: i64) -> Option<&'static [u8]> {
+    BUILTIN.iter().find(|(f, w, _)| *f == family && *w == weight).map(|(_, _, b)| *b)
+}
 
 /// Why a font file cannot be used (spec/ir.md 2, `font-unreadable`).
 pub fn unreadable_reason(data: &Result<Vec<u8>, std::io::Error>) -> Option<String> {

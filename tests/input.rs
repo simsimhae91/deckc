@@ -4,6 +4,7 @@ mod common;
 
 use common::*;
 use serde_json::{Value, json};
+use std::process::Command;
 
 const RULES: [&str; 17] = [
     "file-unreadable",
@@ -87,4 +88,58 @@ fn input_order() {
 fn semantic_error_is_not_schema() {
     let r = check("chart-shape");
     assert_eq!(r["diagnostics"][0]["rule"], "chart-shape");
+}
+
+/// A font declared without `file` uses the copy built into deckc: a deck in an otherwise empty
+/// folder lints, builds and previews, and the faces measure like the font files.
+#[test]
+fn builtin_fonts() {
+    let dir = tempfile::tempdir().unwrap();
+    let deck = r##"{"version": 1,
+      "fonts": [{"family": "Pretendard", "weight": 400}, {"family": "Pretendard", "weight": 700}],
+      "textStyles": {"title": {"font": "Pretendard", "size": 40, "weight": 700}, "body": {"font": "Pretendard", "size": 20}},
+      "slides": [{"padding": 56, "gap": 16, "children": [
+        {"type": "text", "style": "title", "text": "첫 덱 First deck"},
+        {"type": "text", "style": "body", "text": "폰트 파일 없이 내장 Pretendard 로 만든 슬라이드입니다."}]}]}"##;
+    std::fs::write(dir.path().join("deck.json"), deck).unwrap();
+    let run = |args: &[&str]| Command::new(deckc()).args(args).current_dir(dir.path()).output().unwrap();
+    let o = run(&["build", "deck.json", "--out", "deck.pptx"]);
+    assert_eq!(o.status.code(), Some(0), "{}", String::from_utf8_lossy(&o.stderr));
+    assert!(dir.path().join("deck.pptx").is_file());
+    let o = run(&["preview", "deck.json", "--out-dir", "png"]);
+    assert_eq!(o.status.code(), Some(0), "{}", String::from_utf8_lossy(&o.stderr));
+    assert!(dir.path().join("png/slide-1.png").is_file());
+
+    // the same deck with the repository's font files gives the same report and the same slide XML
+    let w = Work::new();
+    let builtin = r#"[{"family": "Pretendard", "weight": 400}, {"family": "Pretendard", "weight": 700}]"#;
+    let files = r#"[{"family": "Pretendard", "weight": 400, "file": "files/Pretendard-Regular.otf"}, {"family": "Pretendard", "weight": 700, "file": "files/Pretendard-Bold.otf"}]"#;
+    assert!(deck.contains(builtin));
+    let with_files = deck.replace(builtin, files);
+    std::os::unix::fs::symlink(root().join("fonts"), w.dir().join("files")).unwrap();
+    w.write("a.json", deck);
+    w.write("b.json", &with_files);
+    assert_eq!(w.lint_json("a.json").1["diagnostics"], w.lint_json("b.json").1["diagnostics"]);
+    for (d, out) in [("a.json", "a.pptx"), ("b.json", "b.pptx")] {
+        assert_eq!(w.run(&["build", d, "--out", out]).status.code(), Some(0));
+    }
+    let slide = |p: &str| {
+        let mut z = zip::ZipArchive::new(std::fs::File::open(w.dir().join(p)).unwrap()).unwrap();
+        let mut s = String::new();
+        std::io::Read::read_to_string(&mut z.by_name("ppt/slides/slide1.xml").unwrap(), &mut s).unwrap();
+        s
+    };
+    assert_eq!(slide("a.pptx"), slide("b.pptx"));
+}
+
+/// A font without `file` that is not built in is `font-unreadable` at the declaration.
+#[test]
+fn builtin_font_unknown() {
+    let w = Work::new();
+    w.write("deck.json", r#"{"version": 1, "fonts": [{"family": "Inter", "weight": 400}], "slides": [{}]}"#);
+    let (code, r) = w.lint_json("deck.json");
+    assert_eq!(code, 3);
+    let d = &r["diagnostics"][0];
+    assert_eq!((d["rule"].as_str(), d["path"].as_str()), (Some("font-unreadable"), Some("/fonts/0")), "{}", pretty(&r));
+    assert_eq!(d["message"], r#"font "Inter" weight 400 has no file and is not built in (built-in: "Pretendard" 400, "Pretendard" 700)"#);
 }

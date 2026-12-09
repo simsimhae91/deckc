@@ -16,7 +16,15 @@ pub fn deckc() -> PathBuf {
     PathBuf::from(env!("CARGO_BIN_EXE_deckc"))
 }
 
-/// A temporary working folder: `fonts/` links to `$HOME/Library/Fonts`, `assets/` copies of
+/// Where the test fonts are: `$DECKC_TEST_FONTS`, or `$HOME/Library/Fonts`.
+pub fn font_dir() -> PathBuf {
+    match std::env::var_os("DECKC_TEST_FONTS") {
+        Some(d) => PathBuf::from(d),
+        None => PathBuf::from(std::env::var_os("HOME").expect("HOME")).join("Library/Fonts"),
+    }
+}
+
+/// A temporary working folder: `fonts/` links to [`font_dir`], `assets/` copies of
 /// `tests/assets`, and any decks copied in with [`Work::deck`].
 pub struct Work {
     pub tmp: tempfile::TempDir,
@@ -25,13 +33,13 @@ pub struct Work {
 impl Work {
     pub fn new() -> Work {
         let tmp = tempfile::tempdir().expect("temp dir");
-        let home = std::env::var("HOME").expect("HOME");
+        let src = font_dir();
         let fonts = tmp.path().join("fonts");
         std::fs::create_dir(&fonts).unwrap();
-        let missing: Vec<&str> = FONTS.iter().copied().filter(|f| !Path::new(&home).join("Library/Fonts").join(f).exists()).collect();
-        assert!(missing.is_empty(), "missing fonts in $HOME/Library/Fonts: {}", missing.join(", "));
+        let missing: Vec<&str> = FONTS.iter().copied().filter(|f| !src.join(f).exists()).collect();
+        assert!(missing.is_empty(), "missing fonts in {}: {}", src.display(), missing.join(", "));
         for f in FONTS {
-            std::os::unix::fs::symlink(Path::new(&home).join("Library/Fonts").join(f), fonts.join(f)).unwrap();
+            std::os::unix::fs::symlink(src.join(f), fonts.join(f)).unwrap();
         }
         let assets = tmp.path().join("assets");
         std::fs::create_dir(&assets).unwrap();

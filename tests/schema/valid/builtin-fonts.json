@@ -4,6 +4,10 @@
   {
    "family": "Pretendard",
    "weight": 400
+  },
+  {
+   "family": "Pretendard",
+   "weight": 700
   }
  ],
  "textStyles": {
@@ -26,7 +30,7 @@
     {
      "type": "text",
      "style": "body",
-     "text": "가"
+     "text": "내장 글꼴 Built-in font"
     }
    ]
   }

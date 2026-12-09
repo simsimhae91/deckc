@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deckc demo: lint, build and preview the 7-slide showcase deck, then show what happens to a deck
-# that overflows on purpose. Runs from a fresh clone: the Pretendard fonts are in demo/fonts.
+# that overflows on purpose. Runs from a fresh clone: the Pretendard fonts are in fonts/.
 #
 #   demo/run.sh        # → demo/out/showcase.pptx, demo/out/png/slide-1.png … slide-7.png
 set -euo pipefail
@@ -12,7 +12,7 @@ rm -rf "$OUT"
 mkdir -p "$OUT"
 # the decks name fonts/… and assets/… relative to their own folder
 cp tests/fixtures/showcase.json tests/fixtures/overflow-ko-en.json "$OUT/"
-ln -s ../fonts "$OUT/fonts"
+ln -s ../../fonts "$OUT/fonts"
 ln -s ../../tests/assets "$OUT/assets"
 
 cargo build --release --quiet

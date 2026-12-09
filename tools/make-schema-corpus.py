@@ -62,6 +62,7 @@ valid = {
     "two-fonts": dict(deck([T("한글 본문", font="Noto Sans KR", size=16, style=None)]), fonts=[R, B, NR]),
     "ids": deck([T("제목", id="title"), {"type": "box", "id": "card-1", "children": [T("본문", id="card-1.body")]}], id="cover"),
     "int-as-float": dict(deck([T("버전 1.0")]), version=1.0),
+    "builtin-fonts": dict(deck([T("내장 글꼴 Built-in font")]), fonts=[{"family": "Pretendard", "weight": 400}, {"family": "Pretendard", "weight": 700}]),
 }
 # "style": None means: drop the key
 for v in valid.values():
@@ -74,7 +75,7 @@ invalid = {
     # missing required properties
     "missing-version": {"fonts": [R], "slides": [{}]},
     "missing-slides": {"version": 1, "fonts": [R]},
-    "missing-font-file": dict(deck([T("가")]), fonts=[{"family": "Pretendard", "weight": 400}]),
+    "missing-font-family": dict(deck([T("가")]), fonts=[{"weight": 400, "file": "fonts/Pretendard-Regular.otf"}]),
     "line-missing-orientation": deck([{"type": "line", "stroke": {"width": 1, "color": "#000000"}}]),
     "image-missing-src": deck([{"type": "image", "width": 10, "height": 10}]),
     "table-missing-rows": deck([{"type": "table", "columns": [1]}]),

@@ -44,7 +44,8 @@ pub struct FontDecl {
     pub family: String,
     #[serde(deserialize_with = "de_int")]
     pub weight: i64,
-    pub file: String,
+    /// None: the copy built into deckc (`fonts::builtin`)
+    pub file: Option<String>,
 }
 
 #[derive(Deserialize, Debug, Clone, Default)]

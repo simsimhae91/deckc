@@ -39,7 +39,7 @@
       }
     },
     "fonts": {
-      "description": "Every font face the deck may use. Only these files are loaded; system fonts are never used.",
+      "description": "Every font face the deck may use. Only these faces are loaded (from their files, or built into deckc when file is omitted); system fonts are never used.",
       "type": "array",
       "minItems": 1,
       "items": {
@@ -134,8 +134,7 @@
       "additionalProperties": false,
       "required": [
         "family",
-        "weight",
-        "file"
+        "weight"
       ],
       "properties": {
         "family": {
@@ -147,6 +146,7 @@
           "$ref": "#/$defs/weight"
         },
         "file": {
+          "description": "TrueType/OpenType file, relative to the deck file. Omit it to use the copy built into deckc: \"Pretendard\" at weight 400 and 700.",
           "type": "string",
           "minLength": 1
         }

@@ -1,5 +1,5 @@
 //! Command tests (spec/tests.md 5): exit codes, build/preview file behaviour, stdin, closed
-//! stdout, and the same cases under `sandbox-exec` with no network, fork or exec.
+//! stdout, and (on macOS) the same cases under `sandbox-exec` with no network, fork or exec.
 
 mod common;
 
@@ -318,6 +318,8 @@ fn command_cases() {
 
 /// The same cases under a profile that kills the process on any network use, fork, or exec
 /// other than deckc itself: none ends with 137 and every result equals the plain run.
+/// `sandbox-exec` is macOS only.
+#[cfg(target_os = "macos")]
 #[test]
 fn no_network_or_other_programs() {
     for c in cases() {
@@ -330,6 +332,7 @@ fn no_network_or_other_programs() {
 }
 
 /// Controls: the same profile shape really stops a fork/exec and a network connection.
+#[cfg(target_os = "macos")]
 #[test]
 fn sandbox_controls() {
     let sh = Command::new("/usr/bin/sandbox-exec").arg("-p").arg(profile(Path::new("/bin/sh"))).args(["/bin/sh", "-c", "/bin/echo hi"]).output().unwrap();
@@ -338,6 +341,7 @@ fn sandbox_controls() {
     assert_eq!(killed(&nc.status), true, "nc: {:?}", nc.status);
 }
 
+#[cfg(target_os = "macos")]
 fn killed(s: &std::process::ExitStatus) -> bool {
     use std::os::unix::process::ExitStatusExt;
     s.code() == Some(137) || s.signal() == Some(9)

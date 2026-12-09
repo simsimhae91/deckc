@@ -10,19 +10,24 @@ use crate::text::{self, Align, Block, Placed, TRun};
 use serde_json::Value;
 use std::collections::HashMap;
 
-/// The four test fonts from `$HOME/Library/Fonts` (spec/tests.md 1).
+/// Where the four test fonts are: `$DECKC_TEST_FONTS`, or `$HOME/Library/Fonts` (spec/tests.md 1).
+pub fn test_font_dir() -> String {
+    std::env::var("DECKC_TEST_FONTS").unwrap_or_else(|_| format!("{}/Library/Fonts", std::env::var("HOME").unwrap()))
+}
+
+/// The four test fonts from [`test_font_dir`] (spec/tests.md 1).
 pub fn test_fonts() -> Fonts {
-    let home = std::env::var("HOME").unwrap();
+    let dir = test_font_dir();
     let files = [("Pretendard", 400, "Pretendard-Regular.otf"), ("Pretendard", 700, "Pretendard-Bold.otf"), ("Noto Sans KR", 400, "NotoSansKR-Regular.ttf"), ("Noto Sans KR", 700, "NotoSansKR-Bold.ttf")];
     let mut list = Vec::new();
     let mut missing = Vec::new();
     for (family, weight, file) in files {
-        match std::fs::read(format!("{home}/Library/Fonts/{file}")) {
+        match std::fs::read(format!("{dir}/{file}")) {
             Ok(d) => list.push((family.to_string(), weight, d)),
             Err(_) => missing.push(file),
         }
     }
-    assert!(missing.is_empty(), "missing fonts in $HOME/Library/Fonts: {}", missing.join(", "));
+    assert!(missing.is_empty(), "missing fonts in {dir}: {}", missing.join(", "));
     Fonts::new(list)
 }
 
@@ -32,14 +37,14 @@ pub fn fixture(name: &str) -> Value {
 }
 
 /// A fixture deck read by the input checks from a temporary folder with `fonts/` links to
-/// `$HOME/Library/Fonts` and `assets/` copied from `tests/assets` (spec/tests.md 1).
+/// [`test_font_dir`] and `assets/` copied from `tests/assets` (spec/tests.md 1).
 pub fn fixture_input(name: &str) -> (tempfile::TempDir, crate::check::Input) {
     let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
     let dir = tempfile::tempdir().unwrap();
-    let home = std::env::var("HOME").unwrap();
+    let fonts = test_font_dir();
     std::fs::create_dir(dir.path().join("fonts")).unwrap();
     for f in ["Pretendard-Regular.otf", "Pretendard-Bold.otf", "NotoSansKR-Regular.ttf", "NotoSansKR-Bold.ttf"] {
-        std::os::unix::fs::symlink(format!("{home}/Library/Fonts/{f}"), dir.path().join("fonts").join(f)).unwrap();
+        std::os::unix::fs::symlink(format!("{fonts}/{f}"), dir.path().join("fonts").join(f)).unwrap();
     }
     std::fs::create_dir(dir.path().join("assets")).unwrap();
     for e in std::fs::read_dir(root.join("tests/assets")).unwrap() {

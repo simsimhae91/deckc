@@ -354,13 +354,12 @@ mod tests {
     use crate::ir::{Deck, FontDecl, Node, Series};
 
     fn fonts() -> Fonts {
-        let home = std::env::var("HOME").unwrap();
-        let data = std::fs::read(format!("{home}/Library/Fonts/Pretendard-Regular.otf")).expect("Pretendard-Regular.otf in ~/Library/Fonts");
+        let data = crate::fonts::builtin("Pretendard", 400).unwrap().to_vec();
         Fonts::new(vec![("Pretendard".into(), 400, data)])
     }
 
     fn deck() -> Deck {
-        Deck { version: 1, fonts: vec![FontDecl { family: "Pretendard".into(), weight: 400, file: String::new() }], ..Default::default() }
+        Deck { version: 1, fonts: vec![FontDecl { family: "Pretendard".into(), weight: 400, file: None }], ..Default::default() }
     }
 
     fn chart(size: f32) -> Node {

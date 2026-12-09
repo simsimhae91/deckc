@@ -1,8 +1,50 @@
 # deckc
 
+[![CI](https://github.com/simsimhae91/deckc/actions/workflows/ci.yml/badge.svg)](https://github.com/simsimhae91/deckc/actions/workflows/ci.yml)
+
 **English** · [한국어](README.ko.md)
 
-deckc is a single executable that turns a deck written in JSON into a `.pptx` you can edit directly in PowerPoint, plus a PNG preview of each slide. It needs no browser, LibreOffice, Node or Python (`otool -L` shows only macOS system libraries).
+deckc is a single executable that turns a deck written in JSON into a `.pptx` you can edit directly in PowerPoint, plus a PNG preview of each slide. It needs no browser, LibreOffice, Node or Python, and no font files to get started: the Pretendard font (Latin and Korean) is built in.
+
+## Install
+
+Prebuilt binaries; no Rust toolchain needed.
+
+```sh
+# macOS and Linux (x86_64, arm64): installs to ~/.local/bin
+curl -fsSL https://raw.githubusercontent.com/simsimhae91/deckc/main/install.sh | sh
+
+# Homebrew (macOS and Linux)
+brew tap simsimhae91/deckc https://github.com/simsimhae91/deckc && brew install simsimhae91/deckc/deckc
+```
+
+Windows: download `deckc-x86_64-pc-windows-msvc.zip` from [Releases](https://github.com/simsimhae91/deckc/releases/latest) and put `deckc.exe` on your PATH.
+
+- **Release binaries:** macOS arm64 and x86_64; Linux x86_64 and arm64, statically linked (musl), so they run on any distribution, CI runner or container; Windows x86_64.
+- **CI:** the full test suite on Linux x86_64 and macOS arm64. On Windows x86_64 the binary is built and builds the example deck.
+
+### Agent skill
+
+deckc ships a skill that teaches a coding agent the whole loop (schema, lint until clean, look at previews, build):
+
+```text
+/plugin install deckc --marketplace simsimhae91/deckc        # Claude Code
+npx skills add simsimhae91/deckc                            # Codex, Cursor, Claude Code and other agents
+```
+
+On Claude Code older than 2.1.275, run `/plugin marketplace add simsimhae91/deckc` and then `/plugin install deckc@deckc`. The skill is [`skills/deckc/SKILL.md`](skills/deckc/SKILL.md); it installs deckc itself if the binary is missing. Then ask: *"Make a 5-slide deck about our Q3 results with deckc."*
+
+### First deck
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/simsimhae91/deckc/main/examples/hello.json
+deckc build hello.json --out hello.pptx
+deckc preview hello.json --out-dir png       # png/slide-1.png
+```
+
+[`examples/hello.json`](examples/hello.json) declares its fonts without files, so it uses the built-in Pretendard.
+
+## What it does
 
 - **Catches overflow before it ships.** Text that overflows its box, elements that overlap, and elements that leave the slide or their parent are reported with the element id and exact coordinates in points. If there is an error, no `.pptx` is written.
 - **Writes native objects.** Text boxes, shapes, lines, pictures, tables and charts are all objects PowerPoint can edit. Tables are `a:tbl`; charts are native charts with their data sheet embedded.
@@ -19,7 +61,7 @@ git clone https://github.com/simsimhae91/deckc && cd deckc
 demo/run.sh
 ```
 
-With Rust installed, nothing else is needed: the Pretendard font the decks use is bundled in `demo/fonts`. The script builds deckc and then:
+With Rust installed, nothing else is needed: the Pretendard font files the decks name are in `fonts/`. The script builds deckc and then:
 
 1. lints, builds and previews the 7-slide showcase deck ([`tests/fixtures/showcase.json`](tests/fixtures/showcase.json)) into `demo/out/showcase.pptx` and `demo/out/png/slide-1.png` … `slide-7.png`. Open the `.pptx` in PowerPoint: every text box, table and chart can be edited.
 2. lints a deck that overflows on purpose ([`tests/fixtures/overflow-ko-en.json`](tests/fixtures/overflow-ko-en.json)), then shows that `build` refuses to write it (exit code 1, no file).
@@ -43,9 +85,9 @@ error[chart-label-overflow] slide 2 en-chart-names: category-label "Infrastructu
 12 error(s), 3 warning(s)
 ```
 
-## Build
+## Build from source
 
-You need a recent stable Rust (2024 edition; developed with 1.99). deckc is developed and tested on macOS (Apple silicon).
+You need a recent stable Rust (2024 edition).
 
 ```sh
 cargo build --release      # target/release/deckc
@@ -83,15 +125,15 @@ You do not need to write deck JSON by hand. In practice, a coding agent or a scr
 An agent such as Claude Code or Codex can read the schema, write the deck, and fix layout errors on its own with `deckc lint --json` and `deckc preview`:
 
 1. Read the input schema from `deckc schema`.
-2. Write the deck JSON with local `.ttf` or `.otf` font files.
+2. Write the deck JSON, with the built-in Pretendard or local `.ttf`/`.otf` font files.
 3. Run `deckc lint --json deck.json`. Fix every error from the reported `element`, `path`, and `details` fields until the exit code is 0.
 4. Run `deckc preview deck.json --out-dir png` and inspect each PNG for spacing and alignment.
 5. Run `deckc build deck.json --out deck.pptx` to write the editable `.pptx`.
 
-Prompt you can give an agent:
+The [agent skill](#agent-skill) carries these steps. Without it, a prompt you can give an agent:
 
 ```text
-Create a 5-slide deck in deck.json about <topic> with the font files in fonts/.
+Create a 5-slide deck in deck.json about <topic> with the built-in Pretendard font.
 Run `deckc schema` first and follow the schema.
 Run `deckc lint --json deck.json` and fix every error until it exits 0.
 Run `deckc preview deck.json --out-dir png` and inspect each PNG to check layout and spacing.
@@ -116,18 +158,23 @@ deckc preview deck.json --out-dir png
 deckc build deck.json --out report.pptx
 ```
 
-`deckc build` exits with code 1 and writes no file when lint finds an error. A CI job or scheduled report fails immediately when longer text overflows a box instead of shipping a broken deck. The runner needs only the `deckc` binary and the font files, not LibreOffice or a headless browser.
+`deckc build` exits with code 1 and writes no file when lint finds an error. A CI job or scheduled report fails immediately when longer text overflows a box instead of shipping a broken deck. The runner needs only the `deckc` binary (and font files if the deck uses fonts other than the built-in Pretendard), not LibreOffice or a headless browser. In GitHub Actions:
+
+```yaml
+- run: curl -fsSL https://raw.githubusercontent.com/simsimhae91/deckc/main/install.sh | sh
+- run: python3 make_deck.py | ~/.local/bin/deckc build - --out report.pptx
+```
 
 ## Deck JSON
 
-Fonts are supplied as files. Layout and previews are measured with these files, and the `.pptx` carries the font name (`family`). The machine that opens the deck in PowerPoint needs the same font installed to match the preview.
+A deck declares every font face it uses. A declaration without `file` uses the font built into deckc: `Pretendard` at weight 400 and 700 ([Pretendard](https://github.com/orioncactus/pretendard) 1.3.9, Latin and Korean). Any other font is given as a `.ttf`/`.otf` file, `{ "family": "Inter", "weight": 400, "file": "fonts/Inter-Regular.ttf" }`, with the path relative to the deck file. System fonts are never looked up, so the same deck lays out the same on every machine. Layout and previews are measured with these faces, and the `.pptx` carries the font name (`family`). The machine that opens the deck in PowerPoint needs the same font installed to match the preview; without it, PowerPoint shows a substitute.
 
 ```json
 {
   "version": 1,
   "fonts": [
-    { "family": "Pretendard", "weight": 400, "file": "fonts/Pretendard-Regular.otf" },
-    { "family": "Pretendard", "weight": 700, "file": "fonts/Pretendard-Bold.otf" }
+    { "family": "Pretendard", "weight": 400 },
+    { "family": "Pretendard", "weight": 700 }
   ],
   "textStyles": {
     "title": { "font": "Pretendard", "size": 32, "weight": 700, "lineHeight": 42, "color": "#111827" },
@@ -181,10 +228,10 @@ Each `--json` diagnostic carries the slide, the element id, its location in the 
 
 ## Tests and tools
 
-The tests need the font files `Pretendard-Regular.otf` and `Pretendard-Bold.otf` ([Pretendard](https://github.com/orioncactus/pretendard)) and `NotoSansKR-Regular.ttf` and `NotoSansKR-Bold.ttf` ([Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR)) in `~/Library/Fonts`. Fonts are not part of this repository. `tools/ppt-check.sh` also needs Microsoft PowerPoint. `tools/bench.sh` also needs LibreOffice, Poppler and fontconfig (`brew install fontconfig poppler`).
+The tests need the font files `Pretendard-Regular.otf` and `Pretendard-Bold.otf` ([Pretendard](https://github.com/orioncactus/pretendard)) and `NotoSansKR-Regular.ttf` and `NotoSansKR-Bold.ttf` ([Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR)) in one folder: `~/Library/Fonts`, or the folder named by `DECKC_TEST_FONTS`. `tools/fetch-test-fonts.sh <folder>` fills a folder with them (Pretendard from `fonts/`, Noto Sans KR downloaded and checked by SHA-256); CI does this. The OOXML schema tests need `xmllint` (`apt install libxml2-utils` on Linux). `tools/ppt-check.sh` also needs Microsoft PowerPoint. `tools/bench.sh` also needs LibreOffice, Poppler and fontconfig (`brew install fontconfig poppler`).
 
 ```sh
-cargo test                  # unit and integration tests (tests/cli.rs uses sandbox-exec to show no network use and no other programs run)
+cargo test                  # unit and integration tests (on macOS, tests/cli.rs also uses sandbox-exec to show no network use and no other programs run)
 tools/ppt-check.sh          # export the .pptx to PDF with Microsoft PowerPoint and measure it against the preview → tools/out/compare.md
 tools/bench.sh              # time against a LibreOffice + Poppler pipeline → bench/RESULTS.md
 ```
@@ -195,7 +242,7 @@ tools/bench.sh              # time against a LibreOffice + Poppler pipeline → 
 
 ## Known limitations
 
-- Fonts must be supplied as TrueType/OpenType files; system fonts are not looked up by name. `weight` is 400 (regular) or 700 (bold) only, and both must be upright fonts (an italic font file is the input error `font-weight-mismatch`).
+- Fonts are the built-in Pretendard or TrueType/OpenType files; system fonts are not looked up by name. `weight` is 400 (regular) or 700 (bold) only, and both must be upright fonts (an italic font file is the input error `font-weight-mismatch`).
 - Font and image files are opened by the path as written (the OS follows symbolic links). Error messages and duplicate-image detection use the path with `.` and `..` resolved lexically. So if `link/../a.png` and `a.png` point to different files but normalise to the same path, they count as one picture, and the file that appears first in the deck is used in both the preview and the `.pptx`. Whether a file can be read is checked per element, with the path written on that element (`image-unreadable`).
 - An element with `position: "absolute"` ignores `column` and `row` even inside a grid; its `inset` and percentage sizes are relative to the parent box (including padding).
 - Charts are vertical bars and lines only.
@@ -208,4 +255,4 @@ Comments in the source and tests that cite sections such as `spec/tests.md 6` or
 
 ## License
 
-[MIT](LICENSE). Not covered by it: the Pretendard fonts in `demo/fonts` (SIL Open Font License 1.1, [OFL.txt](demo/fonts/OFL.txt)) and the schema files in `tests/ecma376/` ([notice](tests/ecma376/README.md)).
+[MIT](LICENSE). Not covered by it: the Pretendard fonts in `fonts/`, which are also built into the deckc binary (SIL Open Font License 1.1, [OFL.txt](fonts/OFL.txt); release archives carry it as `LICENSE-Pretendard-OFL.txt`), and the schema files in `tests/ecma376/` ([notice](tests/ecma376/README.md)).

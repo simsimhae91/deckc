@@ -1,0 +1,14 @@
+{
+  "name": "deckc",
+  "description": "deckc: compile JSON decks into editable PowerPoint files, with layout lint and PNG previews.",
+  "owner": {
+    "name": "simsimhae91"
+  },
+  "plugins": [
+    {
+      "name": "deckc",
+      "source": "./",
+      "description": "Make editable PowerPoint decks with the deckc CLI: write JSON, lint layout with exact coordinates, preview PNGs, build a native .pptx."
+    }
+  ]
+}

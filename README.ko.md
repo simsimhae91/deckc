@@ -1,8 +1,50 @@
 # deckc
 
+[![CI](https://github.com/simsimhae91/deckc/actions/workflows/ci.yml/badge.svg)](https://github.com/simsimhae91/deckc/actions/workflows/ci.yml)
+
 [English](README.md) · **한국어**
 
-JSON 으로 쓴 덱을 PowerPoint 에서 바로 고칠 수 있는 `.pptx` 와 슬라이드별 PNG 프리뷰로 만드는 단일 실행 파일이다. 브라우저·LibreOffice·Node·Python 없이 돈다(`otool -L` 로 보면 macOS 시스템 라이브러리만 쓴다).
+JSON 으로 쓴 덱을 PowerPoint 에서 바로 고칠 수 있는 `.pptx` 와 슬라이드별 PNG 프리뷰로 만드는 단일 실행 파일이다. 브라우저·LibreOffice·Node·Python 없이 돌고, 처음 쓸 때 글꼴 파일도 필요 없다. Pretendard 글꼴(영문·한글)이 바이너리에 들어 있다.
+
+## 설치
+
+미리 빌드한 바이너리라 Rust 가 없어도 된다.
+
+```sh
+# macOS, Linux (x86_64, arm64): ~/.local/bin 에 설치
+curl -fsSL https://raw.githubusercontent.com/simsimhae91/deckc/main/install.sh | sh
+
+# Homebrew (macOS, Linux)
+brew tap simsimhae91/deckc https://github.com/simsimhae91/deckc && brew install simsimhae91/deckc/deckc
+```
+
+Windows 는 [Releases](https://github.com/simsimhae91/deckc/releases/latest) 에서 `deckc-x86_64-pc-windows-msvc.zip` 을 받아 `deckc.exe` 를 PATH 에 둔다.
+
+- **릴리스 바이너리:** macOS arm64·x86_64, Linux x86_64·arm64(정적 링크한 musl 빌드라 배포판·CI 러너·컨테이너를 가리지 않는다), Windows x86_64.
+- **CI:** Linux x86_64 와 macOS arm64 에서 시험 전체를 돌린다. Windows x86_64 에서는 바이너리를 빌드하고 그 바이너리로 예제 덱을 만든다.
+
+### 에이전트 스킬
+
+코딩 에이전트에게 스키마 확인, 린트 오류가 없어질 때까지 고치기, 프리뷰 보기, 빌드까지의 순서를 알려 주는 스킬이 함께 들어 있다.
+
+```text
+/plugin install deckc --marketplace simsimhae91/deckc        # Claude Code
+npx skills add simsimhae91/deckc                            # Codex, Cursor, Claude Code 등
+```
+
+Claude Code 2.1.275 보다 오래된 버전에서는 `/plugin marketplace add simsimhae91/deckc` 다음에 `/plugin install deckc@deckc` 를 친다. 스킬 파일은 [`skills/deckc/SKILL.md`](skills/deckc/SKILL.md) 이고, deckc 가 없으면 스킬이 먼저 설치한다. 그다음 *"deckc 로 3분기 실적 덱 5장 만들어 줘"* 처럼 시키면 된다.
+
+### 첫 덱
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/simsimhae91/deckc/main/examples/hello.json
+deckc build hello.json --out hello.pptx
+deckc preview hello.json --out-dir png       # png/slide-1.png
+```
+
+[`examples/hello.json`](examples/hello.json) 은 글꼴을 파일 없이 선언하므로 내장 Pretendard 를 쓴다.
+
+## 하는 일
 
 - **넘침을 미리 잡는다.** 글자가 상자를 넘치거나, 요소가 겹치거나, 슬라이드·부모 밖으로 나가면 요소 id 와 정확한 pt 좌표로 알려 준다. 오류가 있으면 `.pptx` 를 쓰지 않는다.
 - **네이티브 개체로 쓴다.** 글상자·도형·선·그림·표·차트가 모두 PowerPoint 에서 고칠 수 있는 개체다. 표는 `a:tbl`, 차트는 데이터 시트가 든 네이티브 차트다.
@@ -19,7 +61,7 @@ git clone https://github.com/simsimhae91/deckc && cd deckc
 demo/run.sh
 ```
 
-Rust 만 있으면 된다. 덱이 쓰는 Pretendard 글꼴은 `demo/fonts` 에 들어 있다. 스크립트는 deckc 를 만든 뒤 다음을 한다.
+Rust 만 있으면 된다. 덱이 가리키는 Pretendard 글꼴 파일은 `fonts/` 에 들어 있다. 스크립트는 deckc 를 만든 뒤 다음을 한다.
 
 1. 7장짜리 쇼케이스 덱([`tests/fixtures/showcase.json`](tests/fixtures/showcase.json))을 린트하고, `demo/out/showcase.pptx` 와 `demo/out/png/slide-1.png` … `slide-7.png` 로 만든다. `.pptx` 를 PowerPoint 에서 열면 글상자·표·차트를 모두 고칠 수 있다.
 2. 일부러 넘치게 만든 덱([`tests/fixtures/overflow-ko-en.json`](tests/fixtures/overflow-ko-en.json))을 린트하고, `build` 가 이 덱을 쓰지 않는 것(종료 코드 1, 파일 없음)을 보여 준다.
@@ -43,9 +85,9 @@ error[chart-label-overflow] slide 2 en-chart-names: category-label "Infrastructu
 12 error(s), 3 warning(s)
 ```
 
-## 만들기
+## 소스에서 빌드
 
-최신 안정판 Rust(2024 에디션, 개발 때 1.99)가 필요하다. macOS(Apple silicon)에서 개발하고 시험했다.
+최신 안정판 Rust(2024 에디션)가 필요하다.
 
 ```sh
 cargo build --release      # target/release/deckc
@@ -83,15 +125,15 @@ deckc schema                       # 입력 JSON Schema
 Claude Code 나 Codex 같은 에이전트는 스키마를 읽고 덱을 쓴 뒤, `deckc lint --json` 과 `deckc preview` 결과로 배치 오류를 스스로 고칠 수 있다.
 
 1. `deckc schema` 로 입력 스키마를 읽는다.
-2. 로컬 `.ttf` 나 `.otf` 글꼴 파일을 지정해 덱 JSON 을 쓴다.
+2. 내장 Pretendard 나 로컬 `.ttf`·`.otf` 글꼴 파일로 덱 JSON 을 쓴다.
 3. `deckc lint --json deck.json` 을 돌린다. 결과의 `element`, `path`, `details` 필드를 보고 종료 코드가 0 이 될 때까지 오류를 고친다.
 4. `deckc preview deck.json --out-dir png` 로 PNG 를 뽑아 여백과 배치를 눈으로 본다.
 5. `deckc build deck.json --out deck.pptx` 로 편집할 수 있는 `.pptx` 를 쓴다.
 
-에이전트에 바로 넘길 수 있는 지시문 예시:
+[에이전트 스킬](#에이전트-스킬)에 이 순서가 들어 있다. 스킬 없이 에이전트에 바로 넘길 수 있는 지시문 예시:
 
 ```text
-fonts/ 폴더의 글꼴 파일을 써서 <주제>에 대한 5장짜리 덱을 deck.json 으로 만들어 주세요.
+내장 Pretendard 글꼴로 <주제>에 대한 5장짜리 덱을 deck.json 으로 만들어 주세요.
 먼저 `deckc schema` 를 실행해 스키마를 확인하고 그대로 따라 주세요.
 `deckc lint --json deck.json` 을 돌려 종료 코드가 0 이 될 때까지 모든 오류를 고쳐 주세요.
 `deckc preview deck.json --out-dir png` 로 PNG 를 만들고 각 슬라이드의 간격과 배치를 확인해 주세요.
@@ -116,18 +158,23 @@ deckc preview deck.json --out-dir png
 deckc build deck.json --out report.pptx
 ```
 
-린트 오류가 하나라도 있으면 `deckc build` 는 종료 코드 1 로 끝나고 `.pptx` 를 쓰지 않는다. 데이터가 길어져 글자가 상자를 넘길 때 깨진 덱이 그대로 나가지 않고 CI 작업이나 정기 리포트 배치에서 바로 걸린다. 실행 환경에는 LibreOffice 나 헤드리스 브라우저 없이 `deckc` 바이너리와 글꼴 파일만 있으면 된다.
+린트 오류가 하나라도 있으면 `deckc build` 는 종료 코드 1 로 끝나고 `.pptx` 를 쓰지 않는다. 데이터가 길어져 글자가 상자를 넘길 때 깨진 덱이 그대로 나가지 않고 CI 작업이나 정기 리포트 배치에서 바로 걸린다. 실행 환경에는 LibreOffice 나 헤드리스 브라우저 없이 `deckc` 바이너리만 있으면 된다(내장 Pretendard 말고 다른 글꼴을 쓰는 덱이면 그 글꼴 파일도). GitHub Actions 에서는:
+
+```yaml
+- run: curl -fsSL https://raw.githubusercontent.com/simsimhae91/deckc/main/install.sh | sh
+- run: python3 make_deck.py | ~/.local/bin/deckc build - --out report.pptx
+```
 
 ## 덱 JSON
 
-글꼴은 파일로 함께 준다. 배치와 프리뷰는 이 파일로 재고, `.pptx` 에는 글꼴 이름(`family`)이 들어간다. 그래서 PowerPoint 를 여는 기계에도 같은 글꼴이 설치되어 있어야 프리뷰와 같게 보인다.
+덱은 쓰는 글꼴을 모두 선언한다. `file` 없이 선언하면 deckc 에 들어 있는 글꼴을 쓴다: `Pretendard` 400 과 700([Pretendard](https://github.com/orioncactus/pretendard) 1.3.9, 영문·한글). 다른 글꼴은 `.ttf`·`.otf` 파일로 준다: `{ "family": "Inter", "weight": 400, "file": "fonts/Inter-Regular.ttf" }`, 경로는 덱 파일 기준. 시스템 글꼴은 찾지 않으므로 같은 덱은 어느 기계에서나 같게 배치된다. 배치와 프리뷰는 이 글꼴로 재고, `.pptx` 에는 글꼴 이름(`family`)이 들어간다. 그래서 PowerPoint 를 여는 기계에도 같은 글꼴이 설치되어 있어야 프리뷰와 같게 보인다. 없으면 PowerPoint 가 다른 글꼴로 바꿔 보여 준다.
 
 ```json
 {
   "version": 1,
   "fonts": [
-    { "family": "Pretendard", "weight": 400, "file": "fonts/Pretendard-Regular.otf" },
-    { "family": "Pretendard", "weight": 700, "file": "fonts/Pretendard-Bold.otf" }
+    { "family": "Pretendard", "weight": 400 },
+    { "family": "Pretendard", "weight": 700 }
   ],
   "textStyles": {
     "title": { "font": "Pretendard", "size": 32, "weight": 700, "lineHeight": 42, "color": "#111827" },
@@ -181,10 +228,10 @@ error[out-of-bounds] slide 1 ko-photo: extends past the slide by 50.00pt (right 
 
 ## 검사와 도구
 
-시험은 글꼴 파일 `Pretendard-Regular.otf`, `Pretendard-Bold.otf`([Pretendard](https://github.com/orioncactus/pretendard)), `NotoSansKR-Regular.ttf`, `NotoSansKR-Bold.ttf`([Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR))가 `~/Library/Fonts` 에 있어야 한다(글꼴은 저장소에 넣지 않는다). `tools/ppt-check.sh` 는 Microsoft PowerPoint, `tools/bench.sh` 는 LibreOffice·Poppler·fontconfig(`brew install fontconfig poppler`)가 더 필요하다.
+시험은 글꼴 파일 `Pretendard-Regular.otf`, `Pretendard-Bold.otf`([Pretendard](https://github.com/orioncactus/pretendard)), `NotoSansKR-Regular.ttf`, `NotoSansKR-Bold.ttf`([Noto Sans KR](https://fonts.google.com/noto/specimen/Noto+Sans+KR))가 한 폴더에 있어야 한다: `~/Library/Fonts`, 또는 `DECKC_TEST_FONTS` 가 가리키는 폴더. `tools/fetch-test-fonts.sh <폴더>` 가 그 폴더를 채운다(Pretendard 는 `fonts/` 에서 복사, Noto Sans KR 은 내려받아 SHA-256 으로 확인). CI 도 이것을 쓴다. OOXML 스키마 시험에는 `xmllint` 가 필요하다(Linux 에서는 `apt install libxml2-utils`). `tools/ppt-check.sh` 는 Microsoft PowerPoint, `tools/bench.sh` 는 LibreOffice·Poppler·fontconfig(`brew install fontconfig poppler`)가 더 필요하다.
 
 ```sh
-cargo test                  # 단위·통합 시험 (tests/cli.rs 는 sandbox-exec 로 네트워크·다른 프로그램 실행이 없음을 확인)
+cargo test                  # 단위·통합 시험 (macOS 에서는 tests/cli.rs 가 sandbox-exec 로 네트워크·다른 프로그램 실행이 없음도 확인)
 tools/ppt-check.sh          # Microsoft PowerPoint 로 .pptx 를 PDF 로 내보내 프리뷰와 잰다 → tools/out/compare.md
 tools/bench.sh              # LibreOffice + Poppler 경로와 시간 비교 → bench/RESULTS.md
 ```
@@ -195,7 +242,7 @@ tools/bench.sh              # LibreOffice + Poppler 경로와 시간 비교 → 
 
 ## 알려진 한계
 
-- 글꼴은 TrueType/OpenType 파일로 주어야 한다. 시스템 글꼴을 이름으로 찾지 않는다. `weight` 는 400(보통)과 700(굵게)만 있고, 두 자리 모두 기울지 않은 글꼴이어야 한다(기울임 글꼴 파일은 `font-weight-mismatch` 입력 오류).
+- 글꼴은 내장 Pretendard 이거나 TrueType/OpenType 파일이어야 한다. 시스템 글꼴을 이름으로 찾지 않는다. `weight` 는 400(보통)과 700(굵게)만 있고, 두 자리 모두 기울지 않은 글꼴이어야 한다(기울임 글꼴 파일은 `font-weight-mismatch` 입력 오류).
 - 글꼴·그림 파일은 적힌 경로 그대로 연다(운영체제가 심볼릭 링크를 따라간다). 오류 메시지와 그림 중복 판정에는 `.`·`..` 를 글자 그대로 정리한 경로를 쓴다. 그래서 `링크/../a.png` 와 `a.png` 가 서로 다른 파일을 가리켜도 정리 결과가 같으면 같은 그림으로 보고, 덱에서 먼저 나온 쪽의 파일을 프리뷰와 `.pptx` 에 함께 쓴다. 읽을 수 있는지는 요소마다 그 요소에 적힌 경로로 따로 본다(`image-unreadable`).
 - `position: "absolute"` 인 요소는 grid 안에 있어도 `column`·`row` 를 쓰지 않고, 부모 상자(padding 포함) 기준으로 `inset`·퍼센트 크기를 잡는다.
 - 차트는 막대(세로)와 꺾은선만 있다.
@@ -208,4 +255,4 @@ tools/bench.sh              # LibreOffice + Poppler 경로와 시간 비교 → 
 
 ## 라이선스
 
-[MIT](LICENSE). 다음은 이 라이선스가 아니다: `demo/fonts` 의 Pretendard 글꼴(SIL Open Font License 1.1, [OFL.txt](demo/fonts/OFL.txt)), `tests/ecma376/` 의 스키마 파일([안내](tests/ecma376/README.md)).
+[MIT](LICENSE). 다음은 이 라이선스가 아니다: `fonts/` 의 Pretendard 글꼴(deckc 바이너리에도 들어 있다. SIL Open Font License 1.1, [OFL.txt](fonts/OFL.txt), 릴리스 압축 파일에는 `LICENSE-Pretendard-OFL.txt` 로 들어 있다), `tests/ecma376/` 의 스키마 파일([안내](tests/ecma376/README.md)).

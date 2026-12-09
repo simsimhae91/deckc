@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "fonts": [
+    { "family": "Pretendard", "weight": 400 },
+    { "family": "Pretendard", "weight": 700 }
+  ],
+  "textStyles": {
+    "title": { "font": "Pretendard", "size": 40, "weight": 700, "lineHeight": 52, "color": "#111827" },
+    "body": { "font": "Pretendard", "size": 20, "lineHeight": 30, "color": "#374151" }
+  },
+  "slides": [
+    {
+      "id": "hello",
+      "padding": 64,
+      "gap": 20,
+      "children": [
+        { "type": "text", "style": "title", "text": "Hello, deckc" },
+        { "type": "text", "style": "body", "text": "This slide uses the Pretendard font built into deckc, so the deck needs no font files. 한글도 그대로 됩니다." },
+        {
+          "type": "chart", "chartType": "bar", "font": "Pretendard", "height": 240,
+          "categories": ["Q1", "Q2", "Q3"],
+          "series": [{ "name": "Revenue", "values": [980, 1102, 1284] }]
+        }
+      ]
+    }
+  ]
+}

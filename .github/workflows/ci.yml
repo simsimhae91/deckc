@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64
+            os: ubuntu-latest
+          - name: macOS arm64
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    env:
+      DECKC_TEST_FONTS: ${{ github.workspace }}/test-fonts
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install xmllint (OOXML schema checks)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - run: tools/fetch-test-fonts.sh "$DECKC_TEST_FONTS"
+      - run: cargo test --locked
+
+  windows:
+    name: build (Windows x86_64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked
+      - name: Build the example deck with the built-in font
+        shell: bash
+        run: |
+          cd examples
+          ../target/release/deckc.exe lint hello.json
+          ../target/release/deckc.exe build hello.json --out hello.pptx
+          ../target/release/deckc.exe preview hello.json --out-dir png
+          test -s hello.pptx && test -s png/slide-1.png

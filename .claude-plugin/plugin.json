@@ -1,0 +1,10 @@
+{
+  "name": "deckc",
+  "description": "Make editable PowerPoint decks with the deckc CLI: write JSON, lint layout with exact coordinates, preview PNGs, build a native .pptx.",
+  "version": "0.1.0",
+  "author": { "name": "simsimhae91" },
+  "homepage": "https://github.com/simsimhae91/deckc",
+  "repository": "https://github.com/simsimhae91/deckc",
+  "license": "MIT",
+  "keywords": ["pptx", "powerpoint", "slides", "presentation", "deck"]
+}

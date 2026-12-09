@@ -10,7 +10,7 @@ deckc is a single executable that turns a deck written in JSON into a `.pptx` yo
 
 [![deckc intro video: lint catches text that overflows its box by 8.00 pt, and build writes no file](docs/images/intro-poster.png)](docs/deckc-intro.mp4)
 
-▶ [Intro video](docs/deckc-intro.mp4) (22 s): one JSON file becomes an editable slide, and an overflow stops the build.
+▶ [Intro video](docs/deckc-intro.mp4) (22 s): one JSON file becomes an editable slide, and an overflow stops the build. Made with [fframes](https://github.com/dmtrKovalenko/fframes).
 
 ## Demo
 

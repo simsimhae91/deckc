@@ -10,7 +10,7 @@ JSON 으로 쓴 덱을 PowerPoint 에서 바로 고칠 수 있는 `.pptx` 와 �
 
 [![deckc 소개 영상: 상자를 8.00pt 넘친 글을 린트가 잡고 build 가 파일을 쓰지 않는 장면](docs/images/intro-poster.png)](docs/deckc-intro.mp4)
 
-▶ [소개 영상](docs/deckc-intro.mp4) (22초): JSON 파일 하나가 고칠 수 있는 슬라이드가 되고, 넘치면 빌드가 멈춘다.
+▶ [소개 영상](docs/deckc-intro.mp4) (22초): JSON 파일 하나가 고칠 수 있는 슬라이드가 되고, 넘치면 빌드가 멈춘다. [fframes](https://github.com/dmtrKovalenko/fframes)로 만들었다.
 
 ## 데모
 

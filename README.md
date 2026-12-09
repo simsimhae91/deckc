@@ -8,9 +8,9 @@ deckc is a single executable that turns a deck written in JSON into a `.pptx` yo
 - **Writes native objects.** Text boxes, shapes, lines, pictures, tables and charts are all objects PowerPoint can edit. Tables are `a:tbl`; charts are native charts with their data sheet embedded.
 - **Previews come from the same layout.** Line breaks, glyph positions, tables and charts are drawn from the same computation that writes the `.pptx`.
 
-![deckc intro video: one JSON file becomes an editable slide; lint catches text that overflows its box by 8.00 pt, and build writes no file](docs/images/deckc-intro.gif)
+https://github.com/user-attachments/assets/e755cb0e-d363-4f0f-8882-3a2c87125691
 
-Intro video (22 s): one JSON file becomes an editable slide, and an overflow stops the build. [MP4 with sound](https://github.com/simsimhae91/deckc/raw/main/docs/deckc-intro.mp4). Made with [fframes](https://github.com/dmtrKovalenko/fframes).
+Intro video (22 s): one JSON file becomes an editable slide, and an overflow stops the build. Made with [fframes](https://github.com/dmtrKovalenko/fframes).
 
 ## Demo
 

@@ -8,9 +8,9 @@ JSON 으로 쓴 덱을 PowerPoint 에서 바로 고칠 수 있는 `.pptx` 와 �
 - **네이티브 개체로 쓴다.** 글상자·도형·선·그림·표·차트가 모두 PowerPoint 에서 고칠 수 있는 개체다. 표는 `a:tbl`, 차트는 데이터 시트가 든 네이티브 차트다.
 - **프리뷰는 같은 배치에서 나온다.** 줄바꿈·글자 위치·표·차트를 `.pptx` 와 같은 계산으로 그린다.
 
-![deckc 소개 영상: JSON 파일 하나가 고칠 수 있는 슬라이드가 되고, 상자를 8.00pt 넘친 글을 린트가 잡아 build 가 파일을 쓰지 않는 장면](docs/images/deckc-intro.gif)
+https://github.com/user-attachments/assets/e755cb0e-d363-4f0f-8882-3a2c87125691
 
-소개 영상(22초): JSON 파일 하나가 고칠 수 있는 슬라이드가 되고, 넘치면 빌드가 멈춘다. [소리 있는 MP4](https://github.com/simsimhae91/deckc/raw/main/docs/deckc-intro.mp4). [fframes](https://github.com/dmtrKovalenko/fframes)로 만들었다.
+소개 영상(22초): JSON 파일 하나가 고칠 수 있는 슬라이드가 되고, 넘치면 빌드가 멈춘다. [fframes](https://github.com/dmtrKovalenko/fframes)로 만들었다.
 
 ## 데모
 

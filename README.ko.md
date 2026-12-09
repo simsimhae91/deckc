@@ -8,6 +8,10 @@ JSON 으로 쓴 덱을 PowerPoint 에서 바로 고칠 수 있는 `.pptx` 와 �
 - **네이티브 개체로 쓴다.** 글상자·도형·선·그림·표·차트가 모두 PowerPoint 에서 고칠 수 있는 개체다. 표는 `a:tbl`, 차트는 데이터 시트가 든 네이티브 차트다.
 - **프리뷰는 같은 배치에서 나온다.** 줄바꿈·글자 위치·표·차트를 `.pptx` 와 같은 계산으로 그린다.
 
+[![deckc 소개 영상: 상자를 8.00pt 넘친 글을 린트가 잡고 build 가 파일을 쓰지 않는 장면](docs/images/intro-poster.png)](docs/deckc-intro.mp4)
+
+▶ [소개 영상](docs/deckc-intro.mp4) (22초): JSON 파일 하나가 고칠 수 있는 슬라이드가 되고, 넘치면 빌드가 멈춘다.
+
 ## 데모
 
 ```sh
@@ -69,6 +73,50 @@ deckc schema                       # 입력 JSON Schema
 | 2 | 명령줄 사용 오류 |
 | 3 | 입력 오류(JSON 문법, 스키마, 글꼴·그림 파일을 읽지 못함 등) |
 | 4 | 출력 파일·폴더·stdout 에 쓰지 못했다 |
+
+## 활용 예시
+
+덱 JSON 을 손으로 다 쓸 필요는 없다. 보통은 코딩 에이전트나 스크립트가 덱 JSON 을 만들고 `deckc` 에 넘겨 쓴다.
+
+### 코딩 에이전트와 함께
+
+Claude Code 나 Codex 같은 에이전트는 스키마를 읽고 덱을 쓴 뒤, `deckc lint --json` 과 `deckc preview` 결과로 배치 오류를 스스로 고칠 수 있다.
+
+1. `deckc schema` 로 입력 스키마를 읽는다.
+2. 로컬 `.ttf` 나 `.otf` 글꼴 파일을 지정해 덱 JSON 을 쓴다.
+3. `deckc lint --json deck.json` 을 돌린다. 결과의 `element`, `path`, `details` 필드를 보고 종료 코드가 0 이 될 때까지 오류를 고친다.
+4. `deckc preview deck.json --out-dir png` 로 PNG 를 뽑아 여백과 배치를 눈으로 본다.
+5. `deckc build deck.json --out deck.pptx` 로 편집할 수 있는 `.pptx` 를 쓴다.
+
+에이전트에 바로 넘길 수 있는 지시문 예시:
+
+```text
+fonts/ 폴더의 글꼴 파일을 써서 <주제>에 대한 5장짜리 덱을 deck.json 으로 만들어 주세요.
+먼저 `deckc schema` 를 실행해 스키마를 확인하고 그대로 따라 주세요.
+`deckc lint --json deck.json` 을 돌려 종료 코드가 0 이 될 때까지 모든 오류를 고쳐 주세요.
+`deckc preview deck.json --out-dir png` 로 PNG 를 만들고 각 슬라이드의 간격과 배치를 확인해 주세요.
+문제가 없으면 `deckc build deck.json --out deck.pptx` 로 최종 파일을 만들어 주세요.
+```
+
+### 스크립트와 CI 에서
+
+데이터베이스, API, CSV 에서 뽑은 값으로 JSON 을 만들고 stdin(`-`) 파이프로 `deckc` 에 바로 넘길 수 있다. stdin 으로 읽을 때 글꼴과 그림 경로는 현재 작업 폴더 기준이다.
+
+```sh
+# stdin 으로 바로 빌드. 넘침이나 겹침이 있으면 파일을 쓰지 않고 종료 코드 1 로 끝난다
+python3 make_deck.py | deckc build - --out report.pptx
+
+# 파이프에서 린트 JSON 만 먼저 확인
+python3 make_deck.py | deckc lint --json -
+
+# JSON 을 파일로 남기고 린트, 프리뷰, 빌드를 차례로 실행
+python3 make_deck.py > deck.json
+deckc lint --json deck.json > lint.json
+deckc preview deck.json --out-dir png
+deckc build deck.json --out report.pptx
+```
+
+린트 오류가 하나라도 있으면 `deckc build` 는 종료 코드 1 로 끝나고 `.pptx` 를 쓰지 않는다. 데이터가 길어져 글자가 상자를 넘길 때 깨진 덱이 그대로 나가지 않고 CI 작업이나 정기 리포트 배치에서 바로 걸린다. 실행 환경에는 LibreOffice 나 헤드리스 브라우저 없이 `deckc` 바이너리와 글꼴 파일만 있으면 된다.
 
 ## 덱 JSON
 

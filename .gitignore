@@ -31,3 +31,6 @@
 
 # demo output (demo/run.sh)
 /demo/out/
+
+# fframes project for the intro video (only the rendered docs/deckc-intro.mp4 is kept)
+/deckc-video/

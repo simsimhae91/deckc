@@ -8,6 +8,10 @@ deckc is a single executable that turns a deck written in JSON into a `.pptx` yo
 - **Writes native objects.** Text boxes, shapes, lines, pictures, tables and charts are all objects PowerPoint can edit. Tables are `a:tbl`; charts are native charts with their data sheet embedded.
 - **Previews come from the same layout.** Line breaks, glyph positions, tables and charts are drawn from the same computation that writes the `.pptx`.
 
+[![deckc intro video: lint catches text that overflows its box by 8.00 pt, and build writes no file](docs/images/intro-poster.png)](docs/deckc-intro.mp4)
+
+▶ [Intro video](docs/deckc-intro.mp4) (22 s): one JSON file becomes an editable slide, and an overflow stops the build.
+
 ## Demo
 
 ```sh
@@ -69,6 +73,50 @@ Font and image paths are relative to the folder that holds the deck file. Pass `
 | 2 | Command-line usage error |
 | 3 | Input error (JSON syntax, schema, unreadable font or image file, …) |
 | 4 | Could not write the output file, folder or stdout |
+
+## Workflows
+
+You do not need to write deck JSON by hand. In practice, a coding agent or a script generates the deck JSON and passes it to `deckc`.
+
+### With a coding agent
+
+An agent such as Claude Code or Codex can read the schema, write the deck, and fix layout errors on its own with `deckc lint --json` and `deckc preview`:
+
+1. Read the input schema from `deckc schema`.
+2. Write the deck JSON with local `.ttf` or `.otf` font files.
+3. Run `deckc lint --json deck.json`. Fix every error from the reported `element`, `path`, and `details` fields until the exit code is 0.
+4. Run `deckc preview deck.json --out-dir png` and inspect each PNG for spacing and alignment.
+5. Run `deckc build deck.json --out deck.pptx` to write the editable `.pptx`.
+
+Prompt you can give an agent:
+
+```text
+Create a 5-slide deck in deck.json about <topic> with the font files in fonts/.
+Run `deckc schema` first and follow the schema.
+Run `deckc lint --json deck.json` and fix every error until it exits 0.
+Run `deckc preview deck.json --out-dir png` and inspect each PNG to check layout and spacing.
+When it looks right, run `deckc build deck.json --out deck.pptx`.
+```
+
+### In scripts and CI
+
+Generate deck JSON from a database, API, or CSV and pipe it to `deckc` on stdin (`-`). With stdin, `deckc` resolves font and image paths from the current working directory.
+
+```sh
+# Build directly from stdin. Exits 1 and writes no file if any slide overflows.
+python3 make_deck.py | deckc build - --out report.pptx
+
+# Check lint JSON in a pipe
+python3 make_deck.py | deckc lint --json -
+
+# Or save the JSON once to lint, preview, and build
+python3 make_deck.py > deck.json
+deckc lint --json deck.json > lint.json
+deckc preview deck.json --out-dir png
+deckc build deck.json --out report.pptx
+```
+
+`deckc build` exits with code 1 and writes no file when lint finds an error. A CI job or scheduled report fails immediately when longer text overflows a box instead of shipping a broken deck. The runner needs only the `deckc` binary and the font files, not LibreOffice or a headless browser.
 
 ## Deck JSON
 

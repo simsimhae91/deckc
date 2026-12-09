@@ -358,7 +358,8 @@ fn is_binary(part: &str) -> bool {
 /// `<t>` of `sheet1.xml` (Excel keeps leading and trailing spaces only with it), and the Transitional
 /// sml.xsd does not declare that attribute on the simple-typed `<t>`. The sheet is validated as written;
 /// each of its xmllint errors must be exactly that one, on a `<t>`, and there must be one per `<t>`.
-const T_SPACE: &str = "element t: Schemas validity error : Element '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t', attribute '{http://www.w3.org/XML/1998/namespace}space': The attribute '{http://www.w3.org/XML/1998/namespace}space' is not allowed.";
+/// Older libxml2 (Ubuntu 24.04) prints the message without the leading `element t: `.
+const T_SPACE: &str = "Schemas validity error : Element '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}t', attribute '{http://www.w3.org/XML/1998/namespace}space': The attribute '{http://www.w3.org/XML/1998/namespace}space' is not allowed.";
 
 fn validate(dir: &Path, parts: &[(String, Vec<u8>)]) {
     let xsd = root().join("tests/ecma376");
@@ -395,6 +396,7 @@ fn validate(dir: &Path, parts: &[(String, Vec<u8>)]) {
         assert_eq!(errors.len(), ts, "one xml:space error per <t> in {f}:\n{err}");
         for e in errors {
             let (_, msg) = e.split_once(".xml:").and_then(|(_, r)| r.split_once(": ")).unwrap_or_else(|| panic!("{e}"));
+            let msg = msg.strip_prefix("element t: ").unwrap_or(msg);
             assert_eq!(msg, T_SPACE, "an XSD error other than the prescribed xml:space in {f}:\n{err}");
         }
     }
